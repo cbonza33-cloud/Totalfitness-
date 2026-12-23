@@ -9,7 +9,7 @@
    ============================================================ */
 
 const SUPABASE_URL = 'https://tfdnhmlurpmnywegowtu.supabase.co';
-const SUPABASE_ANON_KEY = sb_publishable_DFjwmF1qCmu6b1-ILUcM4Q_2wY104Tb
+const SUPABASE_ANON_KEY = 'sb_publishable_DFjwmF1qCmu6b1-ILUcM4Q_2wY104Tb';
 
 window.sbClient = null;
 
