@@ -26,8 +26,12 @@
             const name = document.getElementById('name').value;
             const club = document.getElementById('club').value;
             const text = `Hi TFA! I want to register for the upcoming event.%0AName: ${name}%0AClub: ${club}`;
+            if (window.tfaSaveEnquiry) window.tfaSaveEnquiry(name, '', 'Fitness Club: ' + club);
             window.location.href = `https://wa.me/27620296345?text=${text}`;
         }
     </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="supabase.js"></script>
+    <script src="tfa-live.js"></script>
 </body>
 </html>

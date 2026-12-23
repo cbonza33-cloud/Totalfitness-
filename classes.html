@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classes | TFA</title>
+    <style>
+        :root { --bein-purple: #4b0082; --bein-green: #25D366; --bein-font: 'Arial Narrow', sans-serif; }
+        body { background: #f4f4f7; color: #1a1a1a; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 20px; padding-bottom: 40px; }
+        .back-btn { display: inline-block; color: white; background: var(--bein-purple); padding: 10px; text-decoration: none; border-radius: 5px; margin-bottom: 20px; font-family: var(--bein-font); font-weight: 900; }
+        h2 { font-family: var(--bein-font); }
+        .branch-block { background: white; padding: 15px; margin-bottom: 15px; border-radius: 10px; border-left: 5px solid var(--bein-purple); box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .branch-title { font-family: var(--bein-font); font-weight: 900; font-size: 16px; margin-bottom: 4px; }
+        .branch-area { font-size: 12px; color: #666; margin-bottom: 10px; }
+        .class-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-top: 1px solid #eee; }
+        .class-info { font-size: 13px; }
+        .class-price { font-weight: 900; color: var(--bein-purple); font-size: 13px; }
+        .btn-wa { background: var(--bein-green); color: black; padding: 6px 14px; text-decoration: none; border-radius: 5px; font-weight: 900; font-size: 11px; display: inline-block; margin-top: 10px; font-family: var(--bein-font); }
+        .empty-msg { text-align: center; color: #888; padding: 30px; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-btn">← BACK</a>
+    <h2>🏋️ Regular Classes</h2>
+    <div id="classesContainer"><div class="empty-msg">Loading classes…</div></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="supabase.js"></script>
+    <script>
+      function escC(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+      async function loadClassesPage(){
+        var el=document.getElementById('classesContainer');
+        if(!window.sbClient){el.innerHTML='<div class="empty-msg">Classes are temporarily unavailable — please contact a coach via WhatsApp on the Home page.</div>';return;}
+        try{
+          var { data: branches, error: bErr } = await window.sbClient.from('branches').select('*').order('slug');
+          if(bErr) throw bErr;
+          var { data: classes, error: cErr } = await window.sbClient.from('classes').select('*').eq('active', true);
+          if(cErr) throw cErr;
+          if(!branches || !branches.length){ el.innerHTML='<div class="empty-msg">No classes listed yet — check back soon.</div>'; return; }
+          el.innerHTML = branches.map(function(b){
+            // Each branch's classes are its own — Coach Cbonza's are never merged with another coach's.
+            var rows = (classes||[]).filter(function(c){return c.branch_id===b.id;});
+            var rowsHtml = rows.length ? rows.map(function(c){
+              var label = c.class_type==='online'?'Online':(c.class_type==='personal_training'?'Personal Training':'In Person');
+              return '<div class="class-row"><div class="class-info"><strong>'+label+'</strong>'+(c.week_label?' · '+escC(c.week_label):'')+'<br>'+
+                escC(c.days)+(c.time_start?' · '+escC(c.time_start)+'–'+escC(c.time_end||''):'')+'</div>'+
+                '<div class="class-price">R'+Number(c.price).toFixed(2)+'/mo</div></div>';
+            }).join('') : '<div class="empty-msg" style="padding:10px">No classes listed for this branch yet.</div>';
+            return '<div class="branch-block"><div class="branch-title">'+escC(b.coach_name)+'</div>'+
+              '<div class="branch-area">📍 '+escC(b.area)+'</div>'+rowsHtml+
+              '<a href="https://wa.me/'+escC(b.whatsapp)+'" class="btn-wa">💬 CONTACT '+escC(b.coach_name.replace('Coach ','').toUpperCase())+'</a></div>';
+          }).join('');
+        }catch(e){
+          console.warn('[classes] load failed:', e.message);
+          el.innerHTML='<div class="empty-msg">Classes are temporarily unavailable — please contact a coach via WhatsApp on the Home page.</div>';
+        }
+      }
+      loadClassesPage();
+    </script>
+</body>
+</html>

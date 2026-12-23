@@ -17,7 +17,13 @@
 </head>
 <body>
     <a href="index.html" class="back-btn">← DASHBOARD</a>
+    <a href="news.html" class="back-btn" style="background:var(--bein-green);color:#000;border-color:var(--bein-purple)">📰 NEWS</a>
     <h1 style="font-family: var(--bein-font); color: #fff;">OFFICIAL LINE-UP</h1>
+    <div id="archiveBadge"></div>
+    <div style="background:#111;border:1px solid var(--bein-purple);border-radius:12px;padding:15px;margin-bottom:20px">
+        <div style="color:var(--bein-green);font-family:var(--bein-font);font-weight:900;font-size:16px;margin-bottom:8px">WORLD CUP TICKET — R199.99</div>
+        <a href="https://wa.me/27620296345?text=Hi%2C%20I%20would%20like%20to%20buy%20an%20annual%20ticket%20for%20World%20Cup%20of%20Aerobics%20%28R199.99%29." style="display:block;background:var(--bein-purple);color:#fff;text-align:center;padding:10px;border-radius:8px;text-decoration:none;font-family:var(--bein-font);font-weight:900;font-size:13px;text-transform:uppercase">🛒 BUY TICKET VIA WHATSAPP</a>
+    </div>
     
     <div class="cat-title">Hilo Instructors</div><div class="grid" id="hilo"></div>
     <div class="cat-title">Functional Instructors</div><div class="grid" id="func"></div>
@@ -34,5 +40,8 @@
         }
         fill('hilo', 'HILO'); fill('func', 'FUNC'); fill('box', 'BOX'); fill('stepA', 'STEP'); fill('stepB', 'STEP');
     </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="supabase.js"></script>
+    <script src="tfa-live.js"></script>
 </body>
 </html>

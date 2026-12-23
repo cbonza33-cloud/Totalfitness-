@@ -60,8 +60,6 @@
         </div>
     </div>
 
-    <div class="countdown-bar"><div class="red-light"></div><span>WORLD CUP JULY 25: <span id="timer">-- : -- : -- : --</span></span></div>
-
     <header class="bein-header">
         <div class="bein-logo-box">
             <div class="logo-t">TFA</div><div class="logo-a">YOMPHAKATHI</div>
@@ -72,52 +70,55 @@
         <video autoplay muted loop playsinline webkit-playsinline><source src="db201ad6-b4ad-4aa3-8b3b-1763f84d4be1.mp4" type="video/mp4"></video>
     </div>
 
-    <div class="headline-slider">
-        <div class="slide active"><div class="slide-content"><h2>JULY 25 WORLD CUP</h2><p>KwaMashu L Community Hall</p></div></div>
-        <div class="slide"><div class="slide-content"><h2>TICKET PRICE</h2><p>Standard Entry: R300</p></div></div>
-        <div class="slide"><div class="slide-content"><h2>30 INSTRUCTORS</h2><p>Official Line-up Confirmed</p></div></div>
-    </div>
-
-    <div class="price-card">
-        <div class="price-row"><span>WORLD CUP TICKET</span> <span class="price-val">R300</span></div>
-        <a href="world-cup.html" class="buy-btn">🛒 BUY TICKET / VIEW LINE-UP</a>
-        <a href="whatsapp://send?text=Check out the TFA World Cup on July 25! View the line-up and get tickets here: https://cbonza33-cloud.github.io/Totalfitness-/index.html" class="share-btn">📲 SHARE VIA WHATSAPP</a>
+    <div class="headline-slider" id="heroSlider">
+        <div class="slide active"><div class="slide-content"><h2>WOMEN'S DAY WORKOUT</h2><p>K Section Branch</p></div></div>
+        <div class="slide"><div class="slide-content"><h2>COACH CBONZA</h2><p>Special Morning Session</p></div></div>
+        <div class="slide"><div class="slide-content"><h2>JOIN US</h2><p>K Section — Contact Coach Cbonza on WhatsApp</p></div></div>
     </div>
 
     <div class="coach-grid">
-        <div class="coach-card">
-            <img src="IMG_1538.png" class="coach-img">
+        <div class="coach-card" data-branch-slug="cbonza">
+            <img src="coach_cbonza.jpg" class="coach-img" loading="lazy">
             <div class="coach-info"><b>Coach Cbonza</b><p>📍 KwaMashu K Section</p><a href="https://wa.me/27679818629" class="btn-wa">WHATSAPP</a></div>
         </div>
-        <div class="coach-card">
-            <img src="IMG_1539.png" class="coach-img">
+        <div class="coach-card" data-branch-slug="lungisa">
+            <img src="coach_lungisa.jpg" class="coach-img" loading="lazy">
             <div class="coach-info"><b>Coach Lungisa</b><p>📍 KwaMashu E Section</p><a href="https://wa.me/27620296345" class="btn-wa">WHATSAPP</a></div>
         </div>
-        <div class="coach-card">
-            <img src="IMG_1540.png" class="coach-img">
+        <div class="coach-card" data-branch-slug="linda">
+            <img src="coach_linda.jpg" class="coach-img" loading="lazy">
             <div class="coach-info"><b>Coach Linda</b><p>📍 Newlands West</p><a href="https://wa.me/27625600946" class="btn-wa">WHATSAPP</a></div>
         </div>
     </div>
 
-    <div class="ticker-wrap"><div class="ticker-move"><div class="ticker-item">WORLD CUP TICKET: R300</div><div class="ticker-item">VENUE: KWAMASHU L COMMUNITY HALL</div><div class="ticker-item">DATE: JULY 25, 2026</div></div></div>
+    <div class="price-card">
+        <div class="price-row"><span>🛍️ EYOMPHAKATHI</span></div>
+        <a href="wear.html" class="buy-btn">👕 SHOP WEAR</a>
+        <a href="nutrition.html" class="buy-btn" style="background:var(--bein-green);color:#000">🥗 SHOP NUTRITION</a>
+    </div>
+
+    <div class="price-card">
+        <div class="price-row"><span>🏋️ REGULAR CLASSES</span></div>
+        <a href="classes.html" class="buy-btn">VIEW CLASSES & JOIN</a>
+    </div>
+
+    <div class="ticker-wrap"><div class="ticker-move"><div class="ticker-item">WOMEN'S DAY WORKOUT — K SECTION — COACH CBONZA</div><div class="ticker-item">EYOMPHAKATHI WEAR &amp; NUTRITION NOW AVAILABLE</div><div class="ticker-item">CONTACT YOUR BRANCH COACH ON WHATSAPP</div></div></div>
 
     <nav class="bottom-nav">
         <a href="index.html" class="nav-link" style="color:var(--bein-purple)">HOME</a>
         <a href="world-cup.html" class="nav-link">EVENTS</a>
-        <a href="news.html" class="nav-link">NEWS</a>
+        <a href="wear.html" class="nav-link">WEAR</a>
+        <a href="nutrition.html" class="nav-link">NUTRITION</a>
         <a href="music.html" class="nav-link">MUSIC</a>
     </nav>
 
     <script>
         setTimeout(() => { document.getElementById('startup').style.opacity='0'; setTimeout(()=>document.getElementById('startup').style.display='none',800); }, 3000);
-        const target = new Date("July 25, 2026 08:00:00").getTime();
-        setInterval(() => {
-            const diff = target - new Date().getTime();
-            const d = Math.floor(diff/(1000*60*60*24)), h = Math.floor((diff%(1000*60*60*24))/(1000*60*60)), m = Math.floor((diff%(1000*60*60))/(1000*60)), s = Math.floor((diff%(1000*60))/1000);
-            document.getElementById("timer").innerHTML = `${d}d : ${h}h : ${m}m : ${s}s`;
-        }, 1000);
         let cur = 0; const s = document.querySelectorAll('.slide');
         setInterval(() => { s[cur].classList.remove('active'); cur = (cur+1)%s.length; s[cur].classList.add('active'); }, 4000);
     </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="supabase.js"></script>
+    <script src="tfa-live.js"></script>
 </body>
 </html>

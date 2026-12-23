@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eYomphakathi Wear | TFA</title>
+    <style>
+        :root { --bein-purple: #4b0082; --bein-green: #25D366; --bein-font: 'Arial Narrow', sans-serif; }
+        body { background: #f4f4f7; color: #1a1a1a; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 20px; padding-bottom: 100px; }
+        .back-btn { display: inline-block; color: white; background: var(--bein-purple); padding: 10px; text-decoration: none; border-radius: 5px; margin-bottom: 20px; font-family: var(--bein-font); font-weight: 900; }
+        h2 { font-family: var(--bein-font); }
+        .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 15px; }
+        .product-card { background: white; padding: 15px; border-radius: 8px; border-left: 5px solid var(--bein-purple); box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: center; }
+        .product-emoji { font-size: 36px; margin-bottom: 8px; }
+        .product-name { font-weight: bold; font-size: 14px; margin-bottom: 4px; }
+        .product-price { color: var(--bein-purple); font-weight: 900; font-size: 16px; margin-bottom: 8px; }
+        .add-btn { background: var(--bein-green); color: black; border: none; padding: 8px 16px; border-radius: 6px; font-weight: 900; cursor: pointer; width: 100%; }
+        .empty-msg { text-align: center; color: #888; padding: 30px; }
+        #cartBar { position: fixed; bottom: 0; left: 0; width: 100%; background: white; border-top: 2px solid var(--bein-purple); padding: 12px 20px; box-sizing: border-box; display: none; }
+        #cartBar.on { display: flex; justify-content: space-between; align-items: center; }
+        .checkout-btn { background: var(--bein-green); color: black; padding: 10px 20px; text-decoration: none; border-radius: 6px; font-weight: 900; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-btn">← BACK</a>
+    <h2>👕 eYomphakathi Wear</h2>
+    <div id="productGrid" class="product-grid"><div class="empty-msg">Loading products…</div></div>
+
+    <div id="cartBar">
+        <span id="cartSummary">0 items</span>
+        <button class="checkout-btn" onclick="checkoutWhatsApp()">💬 Checkout via WhatsApp</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="supabase.js"></script>
+    <script src="tfa-shop.js"></script>
+    <script>renderShopPage('wear', '👕');</script>
+</body>
+</html>
