@@ -5,39 +5,216 @@
     <title>TFA | Audio Network</title>
     <style>
         :root { --bein-purple: #4b0082; --bein-green: #25D366; --bein-font: 'Arial Narrow', sans-serif; }
-        body { background: #050505; color: white; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 20px; text-align: center; }
-        
-        .back-btn { display: inline-block; color: white; background: var(--bein-purple); padding: 8px 15px; text-decoration: none; border-radius: 5px; font-weight: 900; margin-bottom: 20px; border: 1px solid var(--bein-green); font-family: var(--bein-font); text-transform: uppercase; }
-        
-        .mix-card { background: #111; border: 2px solid var(--bein-purple); border-radius: 15px; padding: 30px; margin-top: 10px; position: relative; overflow: hidden; }
-        .mix-card::before { content: "LIVE AUDIO"; position: absolute; top: 10px; right: 10px; background: red; color: white; font-size: 10px; padding: 2px 6px; font-weight: bold; border-radius: 3px; animation: blink 1s infinite; }
-        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 1; } }
-        
-        h1 { font-family: var(--bein-font); font-weight: 900; text-transform: uppercase; color: var(--bein-green); margin-bottom: 5px; }
-        .song-title { font-size: 24px; font-weight: 900; font-family: var(--bein-font); text-transform: uppercase; }
-
-        /* The beIN Style Player Container */
-        .player-wrapper { margin: 20px 0; background: #000; border-radius: 10px; padding: 10px; border: 1px solid #333; }
-        iframe { width: 100%; height: 60px; border: none; }
-        
-        .action-btn { display: block; margin-top: 20px; background: var(--bein-green); color: black; padding: 15px; text-decoration: none; border-radius: 8px; font-weight: 900; font-family: var(--bein-font); text-transform: uppercase; letter-spacing: 1px; }
+        * { box-sizing: border-box; }
+        body { background: #08070b; color: #fff; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0 0 185px; }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: #100d17; border-bottom: 1px solid #2b1d42; position: sticky; top: 0; z-index: 100; }
+        .back-btn { color: #fff; background: var(--bein-purple); padding: 7px 12px; text-decoration: none; border-radius: 6px; font-weight: 900; border: 1px solid var(--bein-green); font-family: var(--bein-font); text-transform: uppercase; font-size: 12px; }
+        .main-wrap { max-width: 820px; margin: 0 auto; padding: 16px; }
+        .hero-deck { background: linear-gradient(145deg, #2b064a, #100d17 65%); border: 1px solid #3c225c; border-radius: 18px; padding: 20px; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+        .artwork { width: 120px; height: 120px; border-radius: 12px; background: linear-gradient(135deg, var(--bein-purple), var(--bein-green)); display: flex; align-items: center; justify-content: center; font-size: 46px; flex-shrink: 0; box-shadow: 0 8px 24px rgba(0,0,0,0.45); }
+        .hero-meta { flex: 1; min-width: 200px; }
+        .hero-meta .eyebrow { color: var(--bein-green); font-family: var(--bein-font); font-size: 11px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+        .hero-meta h1 { font-family: var(--bein-font); margin: 4px 0; font-size: 26px; text-transform: uppercase; }
+        .hero-meta p { margin: 0; color: #bdb2cf; font-size: 13px; line-height: 1.4; }
+        .section-head { display: flex; justify-content: space-between; align-items: center; margin: 20px 0 10px; }
+        .section-head h2 { margin: 0; font-family: var(--bein-font); font-size: 18px; text-transform: uppercase; color: var(--bein-green); }
+        .playlist-box { background: #120f19; border: 1px solid #2b1f40; border-radius: 14px; max-height: 46vh; overflow-y: auto; }
+        .track-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid #211830; cursor: pointer; transition: background .15s; }
+        .track-row:last-child { border-bottom: none; }
+        .track-row:hover { background: #1b1429; }
+        .track-row.active { background: rgba(75,0,130,0.38); }
+        .track-num { width: 24px; text-align: center; color: #8c7ea6; font-size: 13px; font-weight: 700; }
+        .track-row.active .track-num { color: var(--bein-green); }
+        .track-info { flex: 1; min-width: 0; }
+        .track-title { font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .track-sub { font-size: 11px; color: #9689ab; }
+        .empty-msg { padding: 28px 18px; text-align: center; color: #b7abca; font-size: 13px; line-height: 1.55; }
+        .legacy-note { margin-top: 16px; background: #120f19; border: 1px dashed #3d2c5a; border-radius: 12px; padding: 14px; font-size: 12px; color: #b7abca; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .legacy-btn { background: transparent; border: 1px solid var(--bein-green); color: var(--bein-green); padding: 7px 12px; border-radius: 6px; text-decoration: none; font-family: var(--bein-font); font-weight: 900; font-size: 12px; text-transform: uppercase; white-space: nowrap; }
+        .player-bar { position: fixed; bottom: 52px; left: 0; width: 100%; background: #140f1d; border-top: 2px solid var(--bein-purple); padding: 10px 14px; z-index: 200; }
+        .player-inner { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+        .progress-row { display: flex; align-items: center; gap: 8px; font-size: 11px; color: #bdb2cf; }
+        .progress-row input[type="range"] { flex: 1; accent-color: var(--bein-green); }
+        .controls-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .ctrl-group { display: flex; align-items: center; gap: 8px; }
+        .now-playing { flex: 1; min-width: 120px; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .ctrl-btn { background: #241935; color: #fff; border: 1px solid #3c2a59; border-radius: 50%; width: 36px; height: 36px; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .ctrl-btn.play { background: var(--bein-green); border-color: var(--bein-green); color: #052010; width: 42px; height: 42px; font-size: 17px; font-weight: 900; }
+        .ctrl-btn:disabled { opacity: .4; cursor: not-allowed; }
+        .speed-sel { background: #1d152a; color: #fff; border: 1px solid #3c2a59; border-radius: 6px; padding: 5px 7px; font-size: 11px; font-weight: 700; }
+        .vol-inp { width: 70px; accent-color: var(--bein-green); }
+        .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #0d0a12; display: flex; justify-content: space-around; padding: 13px 0; border-top: 1px solid #2b1f40; z-index: 210; }
+        .nav-link { text-decoration: none; color: #9c92b0; font-size: 12px; font-weight: 900; font-family: var(--bein-font); text-transform: uppercase; }
     </style>
 </head>
 <body>
-    <a href="index.html" class="back-btn">← RETURN TO DASHBOARD</a>
-    
-    <div class="mix-card">
-        <h1>🏃 MIXTAPE CHANNEL</h1>
-        <div class="song-title">WORLD CUP WARM-UP MIX</div>
-        <p style="color: #888; font-size: 14px;">Total Fitness Academy Official Mixtape</p>
+    <header class="top-bar">
+        <a href="index.html" class="back-btn">← Dashboard</a>
+        <span style="font-family:var(--bein-font);font-weight:900;letter-spacing:.08em;color:var(--bein-green);text-transform:uppercase">TFA Audio Network</span>
+        <span style="width:74px"></span>
+    </header>
 
-        <div class="player-wrapper">
-            <iframe src="https://docs.google.com/viewer?srcid=PASTE_YOUR_ID_HERE&pid=explorer&efp=true&a=v&chrome=false&embedded=true"></iframe>
+    <main class="main-wrap">
+        <section class="hero-deck">
+            <div class="artwork">🎧</div>
+            <div class="hero-meta">
+                <div class="eyebrow">Workout Audio Library</div>
+                <h1>Session Mixes &amp; Playlists</h1>
+                <p id="playlistStatus">Loading direct audio tracks from Total Fitness Academy…</p>
+            </div>
+        </section>
+
+        <div class="section-head">
+            <h2>Playlist Queue</h2>
+            <span id="totalDuration" style="font-size:12px;color:#9689ab">0 tracks</span>
         </div>
-        
-        <a href="https://drive.google.com/file/d/1nDx4SvPuSdL9jOgh99S9gsfOWBHkvhA-/view" target="_blank" class="action-btn">LISTEN FULL SCREEN</a>
+
+        <div id="playlistBox" class="playlist-box">
+            <div class="empty-msg">Loading audio library…</div>
+        </div>
+
+        <div class="legacy-note">
+            <span>Legacy external link (opens outside the player in Google Drive — does not support in-app tempo or queue controls).</span>
+            <a href="https://drive.google.com/file/d/1nDx4SvPuSdL9jOgh99S9gsfOWBHkvhA-/view" target="_blank" rel="noopener" class="legacy-btn">Open External Link</a>
+        </div>
+    </main>
+
+    <div class="player-bar">
+        <div class="player-inner">
+            <div class="progress-row">
+                <span id="curTime">0:00</span>
+                <input type="range" id="seekBar" min="0" max="100" value="0" step="0.1" disabled>
+                <span id="durTime">0:00</span>
+            </div>
+            <div class="controls-row">
+                <div class="now-playing" id="nowPlaying">No track selected</div>
+                <div class="ctrl-group">
+                    <button class="ctrl-btn" id="prevBtn" onclick="prevTrack()" disabled title="Previous">⏮</button>
+                    <button class="ctrl-btn play" id="playBtn" onclick="togglePlay()" disabled title="Play/Pause">▶</button>
+                    <button class="ctrl-btn" id="nextBtn" onclick="nextTrack()" disabled title="Next">⏭</button>
+                </div>
+                <div class="ctrl-group">
+                    <select class="speed-sel" id="speedSel" title="Playback speed / tempo" onchange="setPlaybackRate(this.value)">
+                        <option value="0.75">0.75×</option>
+                        <option value="1" selected>1.0×</option>
+                        <option value="1.1">1.1×</option>
+                        <option value="1.25">1.25×</option>
+                        <option value="1.5">1.5×</option>
+                    </select>
+                    <button class="ctrl-btn" style="width:32px;height:32px;font-size:12px" id="muteBtn" onclick="toggleMute()" title="Mute">🔊</button>
+                    <input type="range" class="vol-inp" id="volBar" min="0" max="1" step="0.05" value="1" oninput="setVolume(this.value)">
+                </div>
+            </div>
+        </div>
     </div>
 
-    <p style="margin-top: 50px; color: #444; font-family: var(--bein-font); font-weight: 900;">TFA YOMPHAKATHI • BROADCAST QUALITY AUDIO</p>
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-link">HOME</a>
+        <a href="world-cup.html" class="nav-link">EVENTS</a>
+        <a href="wear.html" class="nav-link">WEAR</a>
+        <a href="nutrition.html" class="nav-link">NUTRITION</a>
+        <a href="music.html" class="nav-link" style="color:var(--bein-green)">MUSIC</a>
+    </nav>
+
+    <audio id="audioEl" preload="metadata"></audio>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="supabase.js"></script>
+    <script>
+      var audio = document.getElementById('audioEl');
+      var seekBar = document.getElementById('seekBar');
+      var playBtn = document.getElementById('playBtn');
+      var prevBtn = document.getElementById('prevBtn');
+      var nextBtn = document.getElementById('nextBtn');
+      var tracks = [];
+      var curIdx = -1;
+
+      function escM(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+      function safeMUrl(u){ return /^https?:\/\//i.test(String(u||'').trim()) ? String(u).trim() : ''; }
+      function fmtTime(sec){
+        if(!isFinite(sec) || sec < 0) return '0:00';
+        var m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+        return m + ':' + (s < 10 ? '0' : '') + s;
+      }
+
+      async function loadAudioLibrary(){
+        var box = document.getElementById('playlistBox');
+        var status = document.getElementById('playlistStatus');
+        if(!window.sbClient){
+          status.textContent = 'Audio library unavailable right now.';
+          box.innerHTML = '<div class="empty-msg">Backend client is unavailable. Direct audio playback requires files uploaded in Dashboard → Music.</div>';
+          return;
+        }
+        var { data, error } = await window.sbClient
+          .from('media_library')
+          .select('id,title,url,category,created_at')
+          .eq('media_type', 'audio')
+          .order('created_at', { ascending: true });
+        if(error){
+          status.textContent = 'Direct audio library is waiting for database API availability.';
+          box.innerHTML = '<div class="empty-msg">Could not load <code>media_library</code> audio tracks (' + escM(error.code || 'error') + '). No placeholder or fake tracks are played. Once direct MP3/M4A/WAV files are accessible, they stream here with seek, volume, and genuine playback-speed control.</div>';
+          return;
+        }
+        tracks = (data || []).filter(function(t){ return !!safeMUrl(t.url); });
+        document.getElementById('totalDuration').textContent = tracks.length + ' track' + (tracks.length === 1 ? '' : 's');
+        if(!tracks.length){
+          status.textContent = 'No direct audio tracks uploaded yet.';
+          box.innerHTML = '<div class="empty-msg">Upload direct MP3, M4A, WAV, or OGG files in <strong>Dashboard → Music</strong> to populate this playlist (sized for 25+ minute scrollable sessions).</div>';
+          return;
+        }
+        status.textContent = 'Ready to stream ' + tracks.length + ' direct audio track' + (tracks.length === 1 ? '' : 's') + '.';
+        renderPlaylist();
+        selectTrack(0, false);
+      }
+
+      function renderPlaylist(){
+        var box = document.getElementById('playlistBox');
+        box.innerHTML = tracks.map(function(t, i){
+          return '<div class="track-row' + (i === curIdx ? ' active' : '') + '" onclick="selectTrack(' + i + ', true)">' +
+            '<div class="track-num">' + (i === curIdx && !audio.paused ? '♫' : (i + 1)) + '</div>' +
+            '<div class="track-info"><div class="track-title">' + escM(t.title) + '</div><div class="track-sub">TFA Audio · ' + escM(t.category || 'audio') + '</div></div>' +
+            '</div>';
+        }).join('');
+      }
+
+      function selectTrack(idx, autoPlay){
+        if(!tracks[idx]) return;
+        curIdx = idx;
+        var t = tracks[idx];
+        audio.src = safeMUrl(t.url);
+        audio.playbackRate = parseFloat(document.getElementById('speedSel').value || '1');
+        document.getElementById('nowPlaying').textContent = t.title;
+        playBtn.disabled = false;
+        prevBtn.disabled = tracks.length < 2;
+        nextBtn.disabled = tracks.length < 2;
+        seekBar.disabled = false;
+        if(autoPlay) audio.play().catch(function(){});
+        renderPlaylist();
+      }
+
+      function togglePlay(){
+        if(curIdx < 0) return;
+        if(audio.paused) audio.play().catch(function(){});
+        else audio.pause();
+      }
+      function prevTrack(){ if(!tracks.length) return; selectTrack((curIdx - 1 + tracks.length) % tracks.length, true); }
+      function nextTrack(){ if(!tracks.length) return; selectTrack((curIdx + 1) % tracks.length, true); }
+      function setVolume(v){ audio.volume = parseFloat(v); audio.muted = audio.volume === 0; document.getElementById('muteBtn').textContent = audio.muted ? '🔇' : '🔊'; }
+      function toggleMute(){ audio.muted = !audio.muted; document.getElementById('muteBtn').textContent = audio.muted ? '🔇' : '🔊'; }
+      function setPlaybackRate(r){ audio.playbackRate = parseFloat(r) || 1; }
+
+      seekBar.addEventListener('input', function(){
+        if(isFinite(audio.duration)) audio.currentTime = (parseFloat(seekBar.value) / 100) * audio.duration;
+      });
+      audio.addEventListener('play', function(){ playBtn.textContent = '❚❚'; renderPlaylist(); });
+      audio.addEventListener('pause', function(){ playBtn.textContent = '▶'; renderPlaylist(); });
+      audio.addEventListener('timeupdate', function(){
+        document.getElementById('curTime').textContent = fmtTime(audio.currentTime);
+        document.getElementById('durTime').textContent = fmtTime(audio.duration);
+        if(isFinite(audio.duration) && audio.duration > 0) seekBar.value = (audio.currentTime / audio.duration) * 100;
+      });
+      audio.addEventListener('ended', function(){ if(tracks.length > 1) nextTrack(); });
+
+      loadAudioLibrary();
+    </script>
 </body>
 </html>

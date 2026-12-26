@@ -5,69 +5,112 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Total Fitness Academy — Owner Dashboard</title>
-<!-- Favicon intentionally deferred to Stage 7 (PWA icon set) — no icons/ folder exists in this project yet -->
 <style>
 :root{--bg:#0a0a0c;--card:#17141d;--bd:#2c1f3d;--bd2:#3a2a52;--grn:#4b0082;--grn2:#6a1cb8;--go:#25D366;--red:#c62828;--amber:#f57f17;--t1:#f2f0f5;--t2:#c0bcd0;--t3:#78708c;--s2:#111017}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{background:var(--bg);color:var(--t1);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;min-height:100dvh}
-.wrap{max-width:960px;margin:0 auto;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
-.card{background:var(--card);border-radius:14px;padding:20px;margin-bottom:14px;border:1px solid var(--bd)}
-.inp{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--bd);background:var(--s2);color:var(--t1);margin-bottom:11px;font-size:16px;outline:none;transition:border-color .2s}
-.inp:focus{border-color:var(--grn)}
-.btn{width:100%;padding:13px;border-radius:10px;border:none;background:var(--grn);color:#fff;font-weight:700;font-size:15px;cursor:pointer;transition:background .15s}
-.btn:active{background:var(--grn2)}
+.wrap{max-width:1280px;margin:0 auto;padding:14px 14px calc(28px + env(safe-area-inset-bottom))}
+.card{background:var(--card);border-radius:14px;padding:18px;margin-bottom:14px;border:1px solid var(--bd)}
+.inp{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--bd);background:var(--s2);color:var(--t1);margin-bottom:10px;font-size:14px;outline:none;transition:border-color .2s;font-family:inherit}
+.inp:focus{border-color:var(--go)}
+textarea.inp{resize:vertical}
+.btn{width:100%;padding:12px;border-radius:10px;border:none;background:var(--grn);color:#fff;font-weight:700;font-size:14px;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--grn2)}
+.btn.go{background:var(--go);color:#041a0d}
+.btn.go:hover{filter:brightness(1.06)}
 .btn.sec{background:var(--bd);color:var(--t1)}
-.btn.sec:active{background:var(--bd2)}
+.btn.sec:hover{background:var(--bd2)}
 .btn.danger{background:var(--red)}
 .btn.sm{width:auto;padding:8px 14px;font-size:13px}
-.btn.xs{width:auto;padding:5px 10px;font-size:12px;border-radius:7px}
+.btn.xs{width:auto;padding:6px 10px;font-size:12px;border-radius:7px}
 .err{color:#ff8a65;font-size:13px;margin-bottom:10px;min-height:18px}
 .ok{color:#81c784;font-size:13px;margin-bottom:10px;min-height:18px}
-.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px;flex-wrap:wrap}
-.topbar h2{margin:0;font-size:18px;color:var(--t1)}
-.topbar-btns{display:flex;gap:8px;align-items:center}
-.branch-select{display:flex;align-items:center;gap:8px;margin-bottom:14px}
-.branch-select select{flex:1;padding:9px 12px;border-radius:9px;border:1px solid var(--bd);background:var(--s2);color:var(--t1);font-size:13px}
-.role-badge{padding:4px 10px;border-radius:20px;font-size:11px;background:rgba(37,211,102,.18);color:#7be3a6;white-space:nowrap}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-.tabs button{flex:1;min-width:80px;padding:9px 6px;border-radius:9px;border:1px solid var(--bd);background:var(--card);color:var(--t2);cursor:pointer;font-size:13px;font-weight:600;transition:all .15s}
-.tabs button.active{background:var(--grn);border-color:var(--grn);color:#fff}
+.notice{background:rgba(245,127,23,.12);border:1px solid rgba(245,127,23,.4);color:#ffd57e;border-radius:10px;padding:11px 13px;font-size:12px;line-height:1.45;margin-bottom:12px}
+.notice.info{background:rgba(75,0,130,.22);border-color:var(--bd2);color:var(--t2)}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 16px}
+.brand-mark{display:flex;align-items:center;gap:10px}
+.logo-box{display:inline-flex;font-family:'Arial Narrow',sans-serif;font-size:14px;font-weight:900;border:2px solid var(--grn);border-radius:5px;overflow:hidden;text-transform:uppercase;flex-shrink:0}
+.logo-t{padding:3px 8px;color:var(--grn);background:#fff}
+.logo-a{padding:3px 8px;color:#fff;background:var(--grn)}
+.topbar h2{margin:0;font-size:16px;color:var(--t1)}
+.topbar-btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dash-shell{display:grid;grid-template-columns:230px minmax(0,1fr);gap:14px;align-items:start}
+.sidebar{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px;position:sticky;top:14px;max-height:calc(100dvh - 28px);overflow-y:auto}
+.nav-group{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--t3);padding:10px 8px 4px;font-weight:700}
+.tabs{display:flex;flex-direction:column;gap:4px}
+.tabs button{width:100%;text-align:left;padding:9px 10px;border-radius:9px;border:1px solid transparent;background:transparent;color:var(--t2);cursor:pointer;font-size:13px;font-weight:600;transition:all .15s;display:flex;align-items:center;gap:8px}
+.tabs button:hover{background:var(--s2);color:var(--t1)}
+.tabs button.active{background:var(--grn);border-color:var(--grn2);color:#fff}
+.branch-select{display:flex;align-items:center;gap:8px;margin-bottom:12px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;flex-wrap:wrap}
+.branch-select select{flex:1;min-width:180px;padding:8px 12px;border-radius:9px;border:1px solid var(--bd);background:var(--s2);color:var(--t1);font-size:13px}
+.role-badge{padding:4px 10px;border-radius:20px;font-size:11px;background:rgba(37,211,102,.18);color:#7be3a6;white-space:nowrap;font-weight:700}
+.role-badge.mgr{background:rgba(245,127,23,.2);color:#ffd57e}
 .row{display:flex;justify-content:space-between;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--bd);gap:12px}
 .row:last-child{border-bottom:none}
-.badge{padding:3px 10px;border-radius:20px;font-size:11px;background:var(--bd);white-space:nowrap}
+.badge{padding:3px 9px;border-radius:20px;font-size:11px;background:var(--bd);white-space:nowrap;color:var(--t1);display:inline-block}
 .badge.grn{background:rgba(37,211,102,.22);color:#7be3a6}
 .badge.red{background:rgba(198,40,40,.3);color:#ef9a9a}
 .badge.amber{background:rgba(245,127,23,.3);color:#ffc107}
-.search-bar{display:flex;gap:8px;margin-bottom:14px}
-.search-bar input{flex:1;padding:10px 14px;border-radius:9px;border:1px solid var(--bd);background:var(--s2);color:var(--t1);font-size:14px;outline:none}
-.search-bar input:focus{border-color:var(--grn)}
-.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
-.stat-box{background:var(--s2);border-radius:11px;padding:14px;text-align:center;border:1px solid var(--bd)}
+.search-bar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.search-bar input,.search-bar select{flex:1;min-width:140px;padding:10px 12px;border-radius:9px;border:1px solid var(--bd);background:var(--s2);color:var(--t1);font-size:13px;outline:none}
+.search-bar input:focus{border-color:var(--go)}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.stat-box{background:var(--card);border-radius:12px;padding:14px;text-align:center;border:1px solid var(--bd)}
 .stat-num{font-size:24px;font-weight:900;color:var(--t1)}
-.stat-lbl{font-size:10px;color:var(--t3);margin-top:3px}
+.stat-lbl{font-size:11px;color:var(--t3);margin-top:3px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.section-head h3{margin:0;font-size:17px}
+.pill-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.pill-btn{padding:6px 12px;border-radius:20px;border:1px solid var(--bd);background:var(--s2);color:var(--t2);font-size:12px;font-weight:700;cursor:pointer}
+.pill-btn.active{background:var(--go);border-color:var(--go);color:#041a0d}
+.quick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:12px}
+.quick-tile{background:var(--s2);border:1px solid var(--bd);border-radius:11px;padding:14px;text-align:left;color:var(--t1);cursor:pointer;transition:border-color .15s}
+.quick-tile:hover{border-color:var(--go)}
+.quick-tile strong{display:block;font-size:13px;margin-bottom:3px}
+.quick-tile span{font-size:11px;color:var(--t3)}
+.sub-card{background:var(--s2);border:1px solid var(--bd);border-radius:11px;padding:12px;margin-bottom:12px}
+.sub-card h4{font-size:13px;color:var(--go);margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em}
+.thumb{width:54px;height:54px;border-radius:8px;object-fit:cover;background:#0a0a0c;border:1px solid var(--bd);flex-shrink:0}
 .hidden{display:none!important}
 #pinInput{text-align:center;letter-spacing:10px;font-size:24px}
-.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;z-index:9999;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#231b2e;border:1px solid var(--go);color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;z-index:9999;opacity:0;transition:opacity .3s;pointer-events:none;max-width:92vw;text-align:center}
 .toast.on{opacity:1}
-.inline-form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.inline-form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
 .inline-form .full{grid-column:1/-1}
+.inline-form label{font-size:11px;color:var(--t3);display:block;margin-bottom:3px}
+@media (max-width:900px){
+  .dash-shell{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none;overflow-x:auto}
+  .tabs{flex-direction:row;flex-wrap:wrap}
+  .tabs button{width:auto;flex:1 1 auto;min-width:110px;justify-content:center;text-align:center;padding:8px 10px;font-size:12px}
+  .nav-group{display:none}
+  .stat-row{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  .inline-form{grid-template-columns:1fr}
+  .row{flex-direction:column}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<div id="loginScreen" class="card hidden" style="max-width:380px;margin:60px auto">
-  <h2 style="margin-bottom:6px">Admin Login</h2>
-  <p style="font-size:12px;color:var(--t3);margin-bottom:16px">Total Fitness Academy</p>
+<div id="loginScreen" class="card hidden" style="max-width:390px;margin:56px auto">
+  <div class="brand-mark" style="margin-bottom:14px">
+    <div class="logo-box"><div class="logo-t">TFA</div><div class="logo-a">YOMPHAKATHI</div></div>
+  </div>
+  <h2 style="margin-bottom:4px">Dashboard Login</h2>
+  <p style="font-size:12px;color:var(--t3);margin-bottom:16px">Total Fitness Academy — Owner, Manager &amp; Coach Access</p>
   <div class="err" id="loginErr"></div>
   <input type="email" id="loginEmail" class="inp" placeholder="Email" autocomplete="username">
   <input type="password" id="loginPass" class="inp" placeholder="Password" autocomplete="current-password">
   <button class="btn" onclick="doLogin()">Log In</button>
+  <a href="index.html" class="btn sec" style="display:block;text-align:center;text-decoration:none;margin-top:8px">← Back to Site</a>
 </div>
 
-<div id="createAdminScreen" class="card hidden" style="max-width:380px;margin:60px auto">
+<div id="createAdminScreen" class="card hidden" style="max-width:400px;margin:56px auto">
   <h2 style="margin-bottom:6px">Create Owner Account</h2>
-  <p style="font-size:12px;color:var(--t3);margin-bottom:16px">First-time setup — this creates the Super Admin (Owner) account. Coach accounts are created afterwards in Supabase Auth and assigned a branch directly in the database (see migration-003 manual step).</p>
+  <p style="font-size:12px;color:var(--t3);margin-bottom:16px">First-time setup — creates the single Super Admin (Owner) account. Branch managers, staff, and coaches are added afterwards from the Staff &amp; Roles section.</p>
   <div class="err" id="createAdminErr"></div>
   <input type="email" id="createAdminEmail" class="inp" placeholder="Email" autocomplete="username">
   <input type="password" id="createAdminPass" class="inp" placeholder="Password (min 8 characters)" autocomplete="new-password">
@@ -75,18 +118,18 @@ html,body{background:var(--bg);color:var(--t1);font-family:-apple-system,BlinkMa
   <button class="btn" onclick="doCreateFirstAdmin()">Create Account</button>
 </div>
 
-<div id="pinSetupScreen" class="card hidden" style="max-width:360px;margin:60px auto">
+<div id="pinSetupScreen" class="card hidden" style="max-width:360px;margin:56px auto">
   <h2 style="margin-bottom:6px">Set Up PIN</h2>
-  <p style="font-size:12px;color:var(--t3);margin-bottom:16px">Choose a 4–6 digit PIN for quick unlock.</p>
+  <p style="font-size:12px;color:var(--t3);margin-bottom:16px">Choose a 4–6 digit PIN for quick unlock on top of your signed-in session.</p>
   <div class="err" id="pinSetupErr"></div>
-  <input type="text" id="pinSetupName" class="inp" placeholder="Your name">
-  <input type="password" id="pinSetupPin" class="inp" maxlength="6" inputmode="numeric" placeholder="PIN">
+  <input type="text" id="pinSetupName" class="inp" placeholder="Your full name">
+  <input type="password" id="pinSetupPin" class="inp" maxlength="6" inputmode="numeric" placeholder="PIN (4–6 digits)">
   <input type="password" id="pinSetupPin2" class="inp" maxlength="6" inputmode="numeric" placeholder="Confirm PIN">
   <button class="btn" onclick="doPinSetup()">Finish Setup</button>
   <button class="btn sec" style="margin-top:8px" onclick="doLogout()">Log Out</button>
 </div>
 
-<div id="lockScreen" class="card hidden" style="max-width:300px;margin:60px auto;text-align:center">
+<div id="lockScreen" class="card hidden" style="max-width:320px;margin:56px auto;text-align:center">
   <h2 style="margin-bottom:6px">Enter PIN</h2>
   <div class="err" id="pinErr"></div>
   <input type="password" id="pinInput" class="inp" maxlength="6" inputmode="numeric" placeholder="••••">
@@ -96,359 +139,750 @@ html,body{background:var(--bg);color:var(--t1);font-family:-apple-system,BlinkMa
 
 <div id="dashboard" class="hidden">
   <div class="topbar">
-    <h2>💪 TFA Owner Dashboard — <span id="adminNameLbl"></span></h2>
+    <div class="brand-mark">
+      <div class="logo-box"><div class="logo-t">TFA</div><div class="logo-a">YOMPHAKATHI</div></div>
+      <div>
+        <h2>Business Dashboard — <span id="adminNameLbl"></span></h2>
+        <span style="font-size:11px;color:var(--t3)" id="branchScopeLbl"></span>
+      </div>
+    </div>
     <div class="topbar-btns">
       <span class="role-badge" id="roleBadge"></span>
-      <button class="btn sec sm" onclick="AUTH.lock();render()">🔒 Lock</button>
+      <a href="index.html" class="btn sec sm" style="text-decoration:none">Site</a>
+      <button class="btn sec sm" onclick="AUTH.lock();render()">Lock</button>
       <button class="btn sec sm" onclick="doLogout()">Log Out</button>
     </div>
   </div>
 
   <div class="branch-select hidden" id="branchSelectWrap">
-    <label style="font-size:12px;color:var(--t3)">Branch:</label>
+    <label for="branchSelect" style="font-size:12px;color:var(--t3);font-weight:700">Active Branch Scope:</label>
     <select id="branchSelect" onchange="onBranchChange()">
       <option value="">All Branches</option>
-      <option value="cbonza">Coach Cbonza — KwaMashu K</option>
-      <option value="lungisa">Coach Lungisa — KwaMashu E</option>
-      <option value="linda">Coach Linda — Newlands West</option>
     </select>
   </div>
 
   <div class="stat-row" id="statRow">
     <div class="stat-box"><div class="stat-num" id="statOrders">—</div><div class="stat-lbl">Orders today</div></div>
-    <div class="stat-box"><div class="stat-num" id="statBookings">—</div><div class="stat-lbl">Class bookings</div></div>
-    <div class="stat-box"><div class="stat-num" id="statMembers">—</div><div class="stat-lbl">Members</div></div>
-    <div class="stat-box"><div class="stat-num" id="statLowStock">—</div><div class="stat-lbl">Low stock</div></div>
+    <div class="stat-box"><div class="stat-num" id="statBookings">—</div><div class="stat-lbl">Pending bookings</div></div>
+    <div class="stat-box"><div class="stat-num" id="statMembers">—</div><div class="stat-lbl">Active members</div></div>
+    <div class="stat-box"><div class="stat-num" id="statLowStock">—</div><div class="stat-lbl">Low stock items</div></div>
   </div>
 
-  <div class="tabs">
-    <button data-tab="orders" onclick="switchTab('orders')">Orders</button>
-    <button data-tab="bookings" onclick="switchTab('bookings')">Bookings</button>
-    <button data-tab="members" onclick="switchTab('members')">Members</button>
-    <button data-tab="classes" onclick="switchTab('classes')">Classes</button>
-    <button data-tab="products" onclick="switchTab('products')">Products</button>
-    <button data-tab="events" onclick="switchTab('events')" id="tabBtnEvents">Events</button>
-    <button data-tab="athletes" onclick="switchTab('athletes')">Athletes</button>
-    <button data-tab="campaigns" onclick="switchTab('campaigns')" id="tabBtnCampaigns">Campaigns</button>
-    <button data-tab="results" onclick="switchTab('results')" id="tabBtnResults">Results</button>
-    <button data-tab="rankings" onclick="switchTab('rankings')" id="tabBtnRankings">Rankings</button>
-    <button data-tab="enquiries" onclick="switchTab('enquiries')">Enquiries</button>
-    <button data-tab="media" onclick="switchTab('media')">Media</button>
-    <button data-tab="availability" onclick="switchTab('availability')">Availability</button>
-    <button data-tab="news" onclick="switchTab('news')">News</button>
-    <button data-tab="reports" onclick="switchTab('reports')">Reports</button>
-    <button data-tab="analytics" onclick="switchTab('analytics')" id="tabBtnAnalytics">Analytics</button>
-    <button data-tab="coaches" onclick="switchTab('coaches')" id="tabBtnCoaches">Coaches</button>
-    <button data-tab="notifications" onclick="switchTab('notifications')">Alerts</button>
-  </div>
+  <div class="dash-shell">
+    <aside class="sidebar">
+      <div class="tabs">
+        <div class="nav-group">Core</div>
+        <button data-tab="overview" onclick="switchTab('overview')">Overview</button>
+        <button data-tab="members" onclick="switchTab('members')">Members</button>
+        <button data-tab="pricing" onclick="switchTab('pricing')" id="tabBtnPricing">Membership Plans</button>
+        <button data-tab="payments" onclick="switchTab('payments')" id="tabBtnPayments">Payments</button>
+        <button data-tab="classes" onclick="switchTab('classes')">Classes</button>
+        <button data-tab="bookings" onclick="switchTab('bookings')">Class Bookings</button>
+        <button data-tab="availability" onclick="switchTab('availability')">Availability</button>
+        <button data-tab="athletes" onclick="switchTab('athletes')">Instructors / Athletes</button>
 
-  <div id="tabOrders" class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <h3 style="margin:0">Orders</h3>
-      <button class="btn xs sec" onclick="loadOrders()">↻ Refresh</button>
-    </div>
-    <div class="search-bar"><input id="orderSearch" placeholder="Search by name or phone…" oninput="filterOrders()"></div>
-    <div id="ordersList">Loading…</div>
-  </div>
+        <div class="nav-group">Commerce</div>
+        <button data-tab="orders" onclick="switchTab('orders')" id="tabBtnOrders">Orders</button>
+        <button data-tab="products" onclick="switchTab('products')" id="tabBtnProducts">Nutrition &amp; Wear</button>
+        <button data-tab="music" onclick="switchTab('music')" id="tabBtnMusic">Music</button>
 
-  <div id="tabBookings" class="card hidden">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <h3 style="margin:0">Class Bookings</h3>
-      <button class="btn xs sec" onclick="loadBookings()">↻ Refresh</button>
-    </div>
-    <div id="bookingsList">Loading…</div>
-  </div>
+        <div class="nav-group">Engagement</div>
+        <button data-tab="loyalty" onclick="switchTab('loyalty')" id="tabBtnLoyalty">Loyalty Programme</button>
+        <button data-tab="challenges" onclick="switchTab('challenges')" id="tabBtnChallenges">Fitness Challenges</button>
+        <button data-tab="rewards" onclick="switchTab('rewards')" id="tabBtnRewards">Rewards &amp; Discounts</button>
+        <button data-tab="events" onclick="switchTab('events')" id="tabBtnEvents">Events</button>
+        <button data-tab="results" onclick="switchTab('results')" id="tabBtnResults">Results</button>
+        <button data-tab="rankings" onclick="switchTab('rankings')" id="tabBtnRankings">Rankings</button>
+        <button data-tab="news" onclick="switchTab('news')">News</button>
+        <button data-tab="campaigns" onclick="switchTab('campaigns')" id="tabBtnCampaigns">Hero &amp; Campaigns</button>
+        <button data-tab="media" onclick="switchTab('media')">Media Library</button>
+        <button data-tab="enquiries" onclick="switchTab('enquiries')">Enquiries</button>
 
-  <div id="tabMembers" class="card hidden">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <h3 style="margin:0">Members</h3>
-      <button class="btn xs sec" onclick="loadMembers()">↻ Refresh</button>
-    </div>
-    <div class="inline-form">
-      <input class="inp" id="memName" placeholder="Full name">
-      <input class="inp" id="memPhone" placeholder="Phone">
-      <input class="inp" id="memWhatsapp" placeholder="WhatsApp number (if different)">
-      <input class="inp" id="memEmail" placeholder="Email (optional)">
-      <input class="inp" id="memHeight" type="number" step="0.1" placeholder="Height (cm)">
-      <input class="inp" id="memWeightStart" type="number" step="0.1" placeholder="Starting weight (kg)">
-      <input class="inp" id="memGoalWeight" type="number" step="0.1" placeholder="Goal weight (kg)">
-      <input class="inp" id="memEmergencyContact" placeholder="Emergency contact (name + number)">
-      <select class="inp" id="memType">
-        <option value="classes">Classes</option>
-        <option value="personal_training">Personal Training</option>
-        <option value="online">Online</option>
-      </select>
-      <textarea class="inp full" id="memNotes" placeholder="Notes" rows="2"></textarea>
-      <button class="btn full" onclick="addMember()">+ Add Member</button>
-    </div>
-    <div id="membersList">Loading…</div>
-  </div>
+        <div class="nav-group">Administration</div>
+        <button data-tab="branches" onclick="switchTab('branches')" id="tabBtnBranches">Branches</button>
+        <button data-tab="reports" onclick="switchTab('reports')" id="tabBtnReports">Reports</button>
+        <button data-tab="analytics" onclick="switchTab('analytics')" id="tabBtnAnalytics">Analytics</button>
+        <button data-tab="notifications" onclick="switchTab('notifications')">Notifications</button>
+        <button data-tab="coaches" onclick="switchTab('coaches')" id="tabBtnCoaches">Staff &amp; Roles</button>
+        <button data-tab="settings" onclick="switchTab('settings')" id="tabBtnSettings">Settings</button>
+        <button data-tab="audit" onclick="switchTab('audit')" id="tabBtnAudit">Audit Log</button>
+        <button data-tab="account" onclick="switchTab('account')">My Account</button>
+      </div>
+    </aside>
 
-  <div id="tabClasses" class="card hidden">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <h3 style="margin:0">Class Timetable</h3>
-      <button class="btn xs sec" onclick="loadClasses()">↻ Refresh</button>
-    </div>
-    <div class="inline-form">
-      <select class="inp" id="clsType">
-        <option value="in_person">In Person</option>
-        <option value="online">Online</option>
-        <option value="personal_training">Personal Training</option>
-      </select>
-      <input class="inp" id="clsWeek" placeholder="Week label (optional)">
-      <input class="inp" id="clsDays" placeholder="Days e.g. Monday–Thursday">
-      <input class="inp" id="clsTimeStart" type="time">
-      <input class="inp" id="clsTimeEnd" type="time">
-      <input class="inp" id="clsPrice" type="number" step="0.01" placeholder="Price (R/month)">
-      <button class="btn full" onclick="addClass()">+ Add Class</button>
-    </div>
-    <div id="classesList">Loading…</div>
-  </div>
+    <main>
+      <!-- OVERVIEW -->
+      <div id="tabOverview" class="card">
+        <div class="section-head">
+          <h3>Overview</h3>
+          <button class="btn xs sec" onclick="loadOverview()">↻ Refresh</button>
+        </div>
+        <div id="overviewDiagnostics"></div>
+        <div id="overviewBody">Loading…</div>
+        <div class="quick-grid" id="overviewQuickGrid"></div>
+      </div>
 
-  <div id="tabProducts" class="card hidden">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <h3 style="margin:0">Products & Stock</h3>
-      <button class="btn xs sec" onclick="loadProducts()">↻ Refresh</button>
-    </div>
-    <div class="inline-form">
-      <input class="inp" id="prodName" placeholder="Product name">
-      <input class="inp" id="prodUnit" placeholder="Unit (e.g. Each, 1KG)">
-      <input class="inp" id="prodPrice" type="number" step="0.01" placeholder="Price">
-      <select class="inp" id="prodBrand">
-        <option value="wear">eYomphakathi Wear</option>
-        <option value="nutrition">eYomphakathi Nutrition</option>
-        <option value="fitness">Fitness (main)</option>
-      </select>
-      <button class="btn full" onclick="addProduct()">+ Add Product</button>
-    </div>
-    <div class="search-bar"><input id="productSearch" placeholder="Search products…" oninput="filterProducts()"></div>
-    <div id="productsList">Loading…</div>
-  </div>
+      <!-- ORDERS -->
+      <div id="tabOrders" class="card hidden">
+        <div class="section-head">
+          <h3>Orders</h3>
+          <button class="btn xs sec" onclick="loadOrders()">↻ Refresh</button>
+        </div>
+        <div class="search-bar">
+          <input id="orderSearch" placeholder="Search by name, phone, or receipt…" oninput="filterOrders()">
+          <select id="orderBrandFilter" onchange="filterOrders()">
+            <option value="">All brands</option>
+            <option value="nutrition">Nutrition</option>
+            <option value="wear">Wear</option>
+            <option value="fitness">Fitness</option>
+          </select>
+        </div>
+        <div id="ordersList">Loading…</div>
+      </div>
 
-  <div id="tabEvents" class="card hidden">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <h3 style="margin:0">Events (Owner only)</h3>
-      <button class="btn xs sec" onclick="loadEvents()">↻ Refresh</button>
-    </div>
-    <div class="inline-form">
-      <input class="inp full" id="evTitle" placeholder="Event title">
-      <textarea class="inp full" id="evDescription" placeholder="Description" rows="2"></textarea>
-      <input class="inp" id="evDate" type="date">
-      <input class="inp" id="evVenue" placeholder="Venue">
-      <input class="inp" id="evPrice" type="number" step="0.01" placeholder="Ticket price">
-      <input class="inp" id="evWaOverride" placeholder="Ticket WhatsApp override (digits, optional)">
-      <select class="inp" id="evStatus">
-        <option value="">Auto (based on date)</option>
-        <option value="upcoming">Upcoming</option>
-        <option value="current">Current</option>
-        <option value="past">Past</option>
-      </select>
-      <input class="inp" id="evCompetitionSlug" placeholder="Competition slug (optional, e.g. world-cup-of-aerobics)">
-      <button class="btn full" onclick="addEvent()">+ Add Event</button>
-    </div>
-    <div id="eventsList">Loading…</div>
-  </div>
+      <!-- PAYMENTS -->
+      <div id="tabPayments" class="card hidden">
+        <div class="section-head">
+          <h3>Payments</h3>
+          <button class="btn xs sec" onclick="loadPayments()">↻ Refresh</button>
+        </div>
+        <div class="sub-card">
+          <h4>Record Manual Payment</h4>
+          <div class="inline-form">
+            <select class="inp" id="payOrderId"><option value="">Link to order (optional)…</option></select>
+            <select class="inp" id="payProvider">
+              <option value="cash">Cash</option>
+              <option value="whatsapp_manual">WhatsApp / Manual EFT</option>
+            </select>
+            <input class="inp" id="payAmount" type="number" step="0.01" placeholder="Amount (R)">
+            <select class="inp" id="payStatus">
+              <option value="success">Success (Verified)</option>
+              <option value="pending">Pending</option>
+              <option value="failed">Failed</option>
+              <option value="refunded">Refunded</option>
+            </select>
+            <input class="inp full" id="payReference" placeholder="Reference / receipt note">
+            <button class="btn full" onclick="addPayment()">+ Record Payment</button>
+          </div>
+        </div>
+        <div id="paymentsList">Loading…</div>
+      </div>
 
-  <div id="tabNews" class="card hidden">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <h3 style="margin:0">News & Announcements</h3>
-      <button class="btn xs sec" onclick="loadNewsAdmin()">↻ Refresh</button>
-    </div>
-    <div class="inline-form">
-      <select class="inp" id="newsCategory">
-        <option value="announcement">Announcement</option>
-        <option value="upcoming_event">Upcoming Event</option>
-        <option value="past_event">Past Event</option>
-        <option value="highlight">Highlight</option>
-        <option value="collab">Collaboration</option>
-      </select>
-      <input class="inp" id="newsTitle" placeholder="Title">
-      <textarea class="inp full" id="newsBody" placeholder="Body" rows="2"></textarea>
-      <input class="inp full" id="newsMediaFile" type="file" accept="image/*,video/*">
-      <button class="btn full" onclick="addNews()">+ Post</button>
-    </div>
-    <div id="newsList">Loading…</div>
-  </div>
+      <!-- CLASS BOOKINGS -->
+      <div id="tabBookings" class="card hidden">
+        <div class="section-head">
+          <h3>Class Bookings</h3>
+          <button class="btn xs sec" onclick="loadBookings()">↻ Refresh</button>
+        </div>
+        <div id="bookingsList">Loading…</div>
+      </div>
 
-  <div id="tabReports" class="card hidden">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <h3 style="margin:0">Branch Reports</h3>
-      <button class="btn xs sec" onclick="exportReportsCSV()">⬇ Export CSV</button>
-    </div>
-    <div id="reportsBody">Loading…</div>
-  </div>
+      <!-- MEMBERS -->
+      <div id="tabMembers" class="card hidden">
+        <div class="section-head">
+          <h3>Members</h3>
+          <button class="btn xs sec" onclick="loadMembers()">↻ Refresh</button>
+        </div>
+        <div class="sub-card">
+          <h4 id="memberFormTitle">Add Member</h4>
+          <input type="hidden" id="memEditId">
+          <div class="inline-form">
+            <input class="inp" id="memName" placeholder="Full name">
+            <input class="inp" id="memPhone" placeholder="Phone">
+            <input class="inp" id="memWhatsapp" placeholder="WhatsApp number (if different)">
+            <input class="inp" id="memEmail" placeholder="Email (optional)">
+            <input class="inp" id="memHeight" type="number" step="0.1" placeholder="Height (cm)">
+            <input class="inp" id="memWeightStart" type="number" step="0.1" placeholder="Starting weight (kg)">
+            <input class="inp" id="memGoalWeight" type="number" step="0.1" placeholder="Goal weight (kg)">
+            <input class="inp" id="memEmergencyContact" placeholder="Emergency contact (name + number)">
+            <select class="inp" id="memType">
+              <option value="classes">Classes</option>
+              <option value="personal_training">Personal Training</option>
+              <option value="online">Online</option>
+            </select>
+            <select class="inp" id="memStatus">
+              <option value="active">Active</option>
+              <option value="paused">Paused</option>
+              <option value="expired">Expired</option>
+            </select>
+            <textarea class="inp full" id="memNotes" placeholder="Notes" rows="2"></textarea>
+            <button class="btn" id="memberSaveBtn" onclick="saveMember()">+ Add Member</button>
+            <button class="btn sec" onclick="resetMemberForm()">Clear</button>
+          </div>
+        </div>
+        <div class="search-bar"><input id="memberSearch" placeholder="Search members by name or phone…" oninput="filterMembers()"></div>
+        <div id="membersList">Loading…</div>
+      </div>
 
-  <div id="tabCampaigns" class="card hidden">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <h3 style="margin:0">Hero &amp; Campaigns</h3>
-      <button class="btn xs sec" onclick="loadCampaigns()">↻ Refresh</button>
-    </div>
-    <p style="font-size:11px;color:var(--t3);margin-bottom:12px">Whichever active campaign has the highest priority (and is within its start/end dates, if set) becomes the customer-facing hero. Leave dates blank for an always-on campaign.</p>
-    <div class="inline-form">
-      <input class="inp full" id="campTitle" placeholder="Title (e.g. TOTAL FITNESS ACADEMY — K SECTION)">
-      <input class="inp full" id="campSubtitle" placeholder="Subtitle">
-      <textarea class="inp full" id="campDescription" placeholder="Description" rows="2"></textarea>
-      <input class="inp" id="campButtonText" placeholder="Button text">
-      <input class="inp" id="campButtonUrl" placeholder="Button URL (e.g. wa.me link)">
-      <select class="inp" id="campType">
-        <option value="announcement">Announcement</option>
-        <option value="event_promo">Event Promo</option>
-        <option value="memory">Memory / Highlight</option>
-        <option value="holiday">Holiday / Special Occasion</option>
-        <option value="coach_birthday">Coach Birthday</option>
-        <option value="branch_anniversary">Branch Anniversary</option>
-        <option value="emergency">Emergency / Important Alert</option>
-      </select>
-      <input class="inp" id="campPriority" type="number" placeholder="Priority (higher wins)" value="0">
-      <input class="inp" id="campStart" type="date" placeholder="Start date (optional)">
-      <input class="inp" id="campEnd" type="date" placeholder="End date (optional)">
-      <button class="btn full" onclick="addCampaign()">+ Create Campaign</button>
-    </div>
-    <div id="campaignsList">Loading…</div>
-  </div>
+      <!-- MEMBERSHIP PLANS / PRICING -->
+      <div id="tabPricing" class="card hidden">
+        <div class="section-head">
+          <h3>Membership Plans &amp; Pricing</h3>
+          <button class="btn xs sec" onclick="loadPricingPlans()">↻ Refresh</button>
+        </div>
+        <p style="font-size:12px;color:var(--t3);margin-bottom:10px">Editable per branch via <code>pricing_plans</code> (e.g. registration fee R250, member monthly R180, non-member monthly R200, challenge rate).</p>
+        <div class="sub-card">
+          <h4 id="planFormTitle">Add / Update Plan</h4>
+          <input type="hidden" id="planEditId">
+          <div class="inline-form">
+            <input class="inp" id="planKey" placeholder="Plan key (e.g. membership_fee)">
+            <input class="inp" id="planLabel" placeholder="Display label (e.g. Member rate)">
+            <input class="inp" id="planPrice" type="number" step="0.01" placeholder="Price (R)">
+            <input class="inp" id="planPeriod" placeholder="Period note (e.g. per month, once-off)">
+            <input class="inp" id="planSort" type="number" placeholder="Sort order" value="0">
+            <textarea class="inp full" id="planDesc" placeholder="Description / benefits" rows="2"></textarea>
+            <button class="btn" id="planSaveBtn" onclick="savePricingPlan()">+ Save Plan</button>
+            <button class="btn sec" onclick="resetPlanForm()">Clear</button>
+          </div>
+        </div>
+        <div id="pricingList">Loading…</div>
+      </div>
 
-  <div id="tabMedia" class="card hidden">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <h3 style="margin:0">Media Library</h3>
-      <button class="btn xs sec" onclick="loadMediaLibrary()">↻ Refresh</button>
-    </div>
-    <p style="font-size:11px;color:var(--t3);margin-bottom:12px">Attach a photo/video to a specific event (e.g. the 2026 World Cup archive) to add it as a highlight/memory — existing media is never replaced, only added to.</p>
-    <div class="inline-form">
-      <select class="inp" id="mlCategory">
-        <option value="highlight">🏆 Highlight / Memory</option>
-        <option value="images">📁 Images</option>
-        <option value="videos">🎥 Videos</option>
-        <option value="news">📰 News</option>
-        <option value="events">📅 Events</option>
-        <option value="coach_media">💪 Coach Media</option>
-        <option value="world_cup">🏆 World Cup Media</option>
-        <option value="boutique">👕 Boutique</option>
-        <option value="nutrition">🥗 Nutrition</option>
-      </select>
-      <select class="inp" id="mlEvent"><option value="">— not attached to an event —</option></select>
-      <input class="inp" id="mlTitle" placeholder="Title / label">
-      <input class="inp full" id="mlFile" type="file" accept="image/*,video/*">
-      <button class="btn full" onclick="uploadToLibrary()">⬆ Upload</button>
-    </div>
-    <div class="search-bar"><input id="mlSearch" placeholder="Search media…" oninput="filterMediaLibrary()"></div>
-    <div id="mediaLibraryList" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">Loading…</div>
-  </div>
+      <!-- CLASSES -->
+      <div id="tabClasses" class="card hidden">
+        <div class="section-head">
+          <h3>Classes &amp; Timetable</h3>
+          <button class="btn xs sec" onclick="loadClasses()">↻ Refresh</button>
+        </div>
+        <div class="sub-card">
+          <h4 id="classFormTitle">Add Class</h4>
+          <input type="hidden" id="clsEditId">
+          <div class="inline-form">
+            <select class="inp" id="clsType">
+              <option value="in_person">In Person</option>
+              <option value="online">Online</option>
+              <option value="personal_training">Personal Training</option>
+            </select>
+            <input class="inp" id="clsWeek" placeholder="Week label (optional)">
+            <input class="inp" id="clsDays" placeholder="Days e.g. Monday–Thursday">
+            <input class="inp" id="clsTimeStart" type="time">
+            <input class="inp" id="clsTimeEnd" type="time">
+            <input class="inp" id="clsPrice" type="number" step="0.01" placeholder="Price (R/month)">
+            <button class="btn" id="clsSaveBtn" onclick="saveClass()">+ Add Class</button>
+            <button class="btn sec" onclick="resetClassForm()">Clear</button>
+          </div>
+        </div>
+        <div id="classesList">Loading…</div>
+      </div>
 
-  <div id="tabAthletes" class="card hidden">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <h3 style="margin:0">Athletes</h3>
-      <button class="btn xs sec" onclick="loadAthletes()">↻ Refresh</button>
-    </div>
-    <div class="inline-form">
-      <input class="inp" id="athName" placeholder="Full name">
-      <select class="inp" id="athCategory">
-        <option value="hilo">Hilo</option>
-        <option value="functional">Functional</option>
-        <option value="box">Box</option>
-        <option value="step">Step</option>
-      </select>
-      <select class="inp" id="athBranch"><option value="">— unaffiliated / guest —</option></select>
-      <select class="inp" id="athEvent"><option value="">— no specific edition —</option></select>
-      <textarea class="inp full" id="athBio" placeholder="Bio" rows="2"></textarea>
-      <button class="btn full" onclick="addAthlete()">+ Add Athlete</button>
-    </div>
-    <div id="athletesList">Loading…</div>
-  </div>
+      <!-- PRODUCTS (NUTRITION & WEAR + CATEGORIES) -->
+      <div id="tabProducts" class="card hidden">
+        <div class="section-head">
+          <h3>Nutrition &amp; Wear Catalogue</h3>
+          <button class="btn xs sec" onclick="loadProducts()">↻ Refresh</button>
+        </div>
+        <div class="pill-bar">
+          <button class="pill-btn active" data-pbrand="" onclick="setProductBrandFilter('')">All</button>
+          <button class="pill-btn" data-pbrand="nutrition" onclick="setProductBrandFilter('nutrition')">Nutrition</button>
+          <button class="pill-btn" data-pbrand="wear" onclick="setProductBrandFilter('wear')">Wear</button>
+          <button class="pill-btn" data-pbrand="fitness" onclick="setProductBrandFilter('fitness')">Fitness</button>
+        </div>
+        <div class="sub-card">
+          <h4 id="prodFormTitle">Add Product</h4>
+          <input type="hidden" id="prodEditId">
+          <div class="inline-form">
+            <input class="inp" id="prodName" placeholder="Product name">
+            <select class="inp" id="prodBrand">
+              <option value="nutrition">eYomphakathi Nutrition</option>
+              <option value="wear">eYomphakathi Wear</option>
+              <option value="fitness">Fitness (main)</option>
+            </select>
+            <select class="inp" id="prodCategory"><option value="">No category</option></select>
+            <input class="inp" id="prodUnit" placeholder="Unit / Sizes (e.g. 1KG, S/M/L/XL)">
+            <input class="inp" id="prodPrice" type="number" step="0.01" placeholder="Price (R)">
+            <input class="inp" id="prodStock" type="number" placeholder="Stock qty" value="0">
+            <input class="inp full" id="prodImageUrl" placeholder="Image URL (or upload below)">
+            <div class="full">
+              <label for="prodImageFile">Upload product image (Supabase Storage `media` bucket)</label>
+              <input class="inp" id="prodImageFile" type="file" accept="image/*">
+            </div>
+            <textarea class="inp full" id="prodDescription" placeholder="Description (for Wear sizes/variants, include available sizes until product_variants migration is approved)" rows="2"></textarea>
+            <button class="btn" id="prodSaveBtn" onclick="saveProduct()">+ Add Product</button>
+            <button class="btn sec" onclick="resetProductForm()">Clear</button>
+          </div>
+          <div id="prodVariantsCard" class="hidden" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">
+            <h4 style="margin:0 0 8px">Structured Variants (sizes / colours / variant stock)</h4>
+            <div class="inline-form">
+              <input class="inp" id="varSize" placeholder="Size (e.g. S, M, L, XL)">
+              <input class="inp" id="varColour" placeholder="Colour (optional)">
+              <input class="inp" id="varColourHex" placeholder="Hex (optional, e.g. #141416)">
+              <input class="inp" id="varSku" placeholder="SKU (optional)">
+              <input class="inp" id="varPrice" type="number" step="0.01" placeholder="Price override (optional)">
+              <input class="inp" id="varStock" type="number" placeholder="Variant stock" value="0">
+              <button class="btn xs" onclick="addProductVariant()">+ Add Variant</button>
+            </div>
+            <div id="prodVariantsList" style="margin-top:8px">Select a product to manage variants.</div>
+          </div>
+        </div>
+        <div class="sub-card hidden" id="categoriesManagerCard">
+          <h4>Categories (Owner only)</h4>
+          <div class="inline-form">
+            <input class="inp" id="catName" placeholder="Category name">
+            <input class="inp" id="catSlug" placeholder="Slug (e.g. supplements)">
+            <input class="inp" id="catSort" type="number" placeholder="Sort order" value="0">
+            <button class="btn" onclick="addCategory()">+ Add Category</button>
+          </div>
+          <div id="categoriesList"></div>
+        </div>
+        <div class="search-bar"><input id="productSearch" placeholder="Search products…" oninput="filterProducts()"></div>
+        <div id="productsList">Loading…</div>
+      </div>
 
-  <div id="tabResults" class="card hidden">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <h3 style="margin:0">Results (Owner only)</h3>
-      <button class="btn xs sec" onclick="loadResults()">↻ Refresh</button>
-    </div>
-    <div class="inline-form">
-      <select class="inp" id="resAthlete"><option value="">Select athlete…</option></select>
-      <select class="inp" id="resEvent"><option value="">Select edition…</option></select>
-      <input class="inp" id="resPlacement" type="number" placeholder="Placement (e.g. 1)">
-      <input class="inp" id="resScore" type="number" step="0.01" placeholder="Score (optional)">
-      <input class="inp full" id="resNotes" placeholder="Notes">
-      <button class="btn full" onclick="addResult()">+ Add Result</button>
-    </div>
-    <div id="resultsList">Loading…</div>
-  </div>
+      <!-- MUSIC -->
+      <div id="tabMusic" class="card hidden">
+        <div class="section-head">
+          <h3>Music &amp; Audio Library</h3>
+          <button class="btn xs sec" onclick="loadMusicAdmin()">↻ Refresh</button>
+        </div>
+        <div class="notice info">Direct audio files (MP3/M4A/WAV/OGG) stored in <code>media_library</code> (<code>category='audio'</code>) stream directly inside the updated <code>music.html</code> player with real seek, volume, and playback-speed controls. Dedicated multi-playlist ordering and duration caps require the proposed <code>music_playlists</code> / <code>music_tracks</code> migration.</div>
+        <div class="sub-card">
+          <h4>Upload Direct Audio Track</h4>
+          <div class="inline-form">
+            <input class="inp" id="audioTitle" placeholder="Track title">
+            <input class="inp" id="audioFile" type="file" accept="audio/*">
+            <button class="btn full" onclick="uploadAudioTrack()">⬆ Upload Audio Track</button>
+          </div>
+        </div>
+        <div id="musicAdminList">Loading…</div>
+      </div>
 
-  <div id="tabRankings" class="card hidden">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <h3 style="margin:0">Rankings (Owner only)</h3>
-      <button class="btn xs sec" onclick="loadRankings()">↻ Refresh</button>
-    </div>
-    <div class="inline-form">
-      <select class="inp" id="rnkAthlete"><option value="">Select athlete…</option></select>
-      <select class="inp" id="rnkEvent"><option value="">— general / all-time —</option></select>
-      <input class="inp" id="rnkPosition" type="number" placeholder="Rank position (1 = top)">
-      <input class="inp full" id="rnkNotes" placeholder="Notes">
-      <button class="btn full" onclick="addRanking()">+ Add Ranking</button>
-    </div>
-    <div id="rankingsList">Loading…</div>
-  </div>
+      <!-- LOYALTY PROGRAMME -->
+      <div id="tabLoyalty" class="card hidden">
+        <div class="section-head">
+          <h3>Loyalty Programme</h3>
+          <button class="btn xs sec" onclick="loadLoyaltyAdmin()">↻ Refresh</button>
+        </div>
+        <div class="sub-card" id="loyaltyTaskFormCard">
+          <h4>Add Loyalty Task (Owner only)</h4>
+          <div class="inline-form">
+            <input class="inp" id="ltTitle" placeholder="Task title (e.g. Attend 12 classes)">
+            <input class="inp" id="ltPoints" type="number" placeholder="Points value" value="10">
+            <textarea class="inp full" id="ltDesc" placeholder="Description / eligibility" rows="2"></textarea>
+            <button class="btn full" onclick="addRewardTask()">+ Add Task</button>
+          </div>
+        </div>
+        <div class="sub-card">
+          <h4>Adjust Member Points (Ledger Entry)</h4>
+          <div class="inline-form">
+            <select class="inp" id="lpMember"><option value="">Select member…</option></select>
+            <input class="inp" id="lpDelta" type="number" placeholder="Points (+ or -)">
+            <input class="inp full" id="lpReason" placeholder="Reason (required for audit trail)">
+            <button class="btn full" onclick="adjustMemberPoints()">Record Ledger Adjustment</button>
+          </div>
+        </div>
+        <h4 style="font-size:13px;margin:10px 0 6px;color:var(--t2)">Active Loyalty Tasks</h4>
+        <div id="loyaltyTasksList">Loading…</div>
+        <h4 style="font-size:13px;margin:14px 0 6px;color:var(--t2)">Recent Points Ledger</h4>
+        <div id="loyaltyLedgerList">Loading…</div>
+      </div>
 
-  <div id="tabEnquiries" class="card hidden">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <h3 style="margin:0">Enquiries</h3>
-      <button class="btn xs sec" onclick="loadEnquiries()">↻ Refresh</button>
-    </div>
-    <div id="enquiriesList">Loading…</div>
-  </div>
+      <!-- FITNESS CHALLENGES -->
+      <div id="tabChallenges" class="card hidden">
+        <div class="section-head">
+          <h3>Fitness Challenges</h3>
+          <button class="btn xs sec" onclick="loadChallengesAdmin()">↻ Refresh</button>
+        </div>
+        <div class="notice info">Browser apps cannot silently read Apple Health or Android Health Connect. All manual submissions start as <strong>pending</strong> and must be verified by an Owner or branch Manager before counting toward rewards or discounts.</div>
+        <div class="sub-card">
+          <h4>Create Challenge</h4>
+          <div class="inline-form">
+            <input class="inp" id="chTitle" placeholder="Challenge title (e.g. Monthly Steps)">
+            <select class="inp" id="chType">
+              <option value="steps">Steps</option>
+              <option value="run">Run / Distance</option>
+              <option value="hike">Hike</option>
+              <option value="other">Other</option>
+            </select>
+            <input class="inp" id="chTargetVal" type="number" step="0.1" placeholder="Target value (e.g. 5 or 100000)">
+            <input class="inp" id="chTargetUnit" placeholder="Unit (e.g. km, steps)">
+            <select class="inp" id="chPeriod">
+              <option value="monthly">Monthly</option>
+              <option value="once">One-off</option>
+            </select>
+            <select class="inp" id="chRequired">
+              <option value="false">Optional</option>
+              <option value="true">Required for discount</option>
+            </select>
+            <input class="inp" id="chStart" type="date">
+            <input class="inp" id="chEnd" type="date">
+            <input class="inp full" id="chRewardText" placeholder="Reward / discount description">
+            <textarea class="inp full" id="chDesc" placeholder="Challenge rules &amp; verification requirements" rows="2"></textarea>
+            <button class="btn full" onclick="addChallenge()">+ Create Challenge</button>
+          </div>
+        </div>
+        <h4 style="font-size:13px;margin:10px 0 6px;color:var(--t2)">Configured Challenges</h4>
+        <div id="challengesList">Loading…</div>
+        <h4 style="font-size:13px;margin:14px 0 6px;color:var(--t2)">Member Submissions (Verification Queue)</h4>
+        <div id="challengeSubsList">Loading…</div>
+      </div>
 
-  <div id="tabAvailability" class="card hidden">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <h3 style="margin:0">Availability</h3>
-      <button class="btn xs sec" onclick="loadAvailability()">↻ Refresh</button>
-    </div>
-    <div class="inline-form">
-      <select class="inp" id="availDay">
-        <option value="0">Sunday</option><option value="1">Monday</option><option value="2">Tuesday</option>
-        <option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option>
-        <option value="6">Saturday</option>
-      </select>
-      <select class="inp" id="availType">
-        <option value="classes">Classes</option>
-        <option value="personal_training">Personal Training</option>
-        <option value="online">Online</option>
-        <option value="general">General</option>
-      </select>
-      <input class="inp" id="availStart" type="time">
-      <input class="inp" id="availEnd" type="time">
-      <button class="btn full" onclick="addAvailability()">+ Add Slot</button>
-    </div>
-    <div id="availabilityList">Loading…</div>
-  </div>
+      <!-- REWARDS & DISCOUNTS -->
+      <div id="tabRewards" class="card hidden">
+        <div class="section-head">
+          <h3>Rewards &amp; Discounts</h3>
+          <button class="btn xs sec" onclick="loadRewardsAdmin()">↻ Refresh</button>
+        </div>
+        <div class="sub-card">
+          <h4>Create Discount Code (Coupons)</h4>
+          <div class="inline-form">
+            <input class="inp" id="cpCode" placeholder="Code (e.g. TFA10)">
+            <select class="inp" id="cpType">
+              <option value="percent">Percent (%)</option>
+              <option value="fixed">Fixed Amount (R)</option>
+            </select>
+            <input class="inp" id="cpValue" type="number" step="0.01" placeholder="Discount value">
+            <input class="inp" id="cpMinOrder" type="number" step="0.01" placeholder="Min order (R)" value="0">
+            <input class="inp" id="cpLimit" type="number" placeholder="Usage limit (blank = unlimited)">
+            <input class="inp" id="cpExpires" type="date" placeholder="Expiry date">
+            <button class="btn full" onclick="addCoupon()">+ Create Discount Code</button>
+          </div>
+        </div>
+        <h4 style="font-size:13px;margin:10px 0 6px;color:var(--t2)">Discount Codes</h4>
+        <div id="couponsList">Loading…</div>
+        <h4 style="font-size:13px;margin:14px 0 6px;color:var(--t2)">Reward Rules</h4>
+        <div id="rewardRulesList">Loading…</div>
+        <h4 style="font-size:13px;margin:14px 0 6px;color:var(--t2)">Reward Redemptions</h4>
+        <div id="redemptionsList">Loading…</div>
+      </div>
 
-  <div id="tabAnalytics" class="card hidden">
-    <h3 style="margin-bottom:12px">Analytics</h3>
-    <canvas id="chartIncome" height="140"></canvas>
-    <h4 style="margin:16px 0 8px;font-size:13px">Branch Comparison — Active Members</h4>
-    <canvas id="chartBranches" height="140"></canvas>
-  </div>
+      <!-- EVENTS -->
+      <div id="tabEvents" class="card hidden">
+        <div class="section-head">
+          <h3>Events (Owner only)</h3>
+          <button class="btn xs sec" onclick="loadEvents()">↻ Refresh</button>
+        </div>
+        <div class="sub-card">
+          <h4 id="evFormTitle">Add Event</h4>
+          <input type="hidden" id="evEditId">
+          <div class="inline-form">
+            <input class="inp full" id="evTitle" placeholder="Event title">
+            <textarea class="inp full" id="evDescription" placeholder="Description" rows="2"></textarea>
+            <input class="inp" id="evDate" type="date">
+            <input class="inp" id="evVenue" placeholder="Venue">
+            <input class="inp" id="evPrice" type="number" step="0.01" placeholder="Ticket price (R)">
+            <input class="inp" id="evWaOverride" placeholder="Ticket WhatsApp override (digits, optional)">
+            <select class="inp" id="evStatus">
+              <option value="">Auto (based on date)</option>
+              <option value="upcoming">Upcoming</option>
+              <option value="current">Current</option>
+              <option value="past">Past</option>
+            </select>
+            <input class="inp" id="evCompetitionSlug" placeholder="Competition slug (optional)">
+            <button class="btn" id="evSaveBtn" onclick="saveEvent()">+ Add Event</button>
+            <button class="btn sec" onclick="resetEventForm()">Clear</button>
+          </div>
+        </div>
+        <div id="eventsList">Loading…</div>
+      </div>
 
-  <div id="tabCoaches" class="card hidden">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <h3 style="margin:0">Coaches (Owner only)</h3>
-      <button class="btn xs sec" onclick="loadCoaches()">↻ Refresh</button>
-    </div>
-    <p style="font-size:11px;color:var(--t3);margin-bottom:12px">Creates the coach's login and branch assignment together — no manual Supabase dashboard step needed. The coach sets their own PIN on first login.</p>
-    <div class="inline-form">
-      <input class="inp" id="newCoachName" placeholder="Coach full name">
-      <input class="inp" id="newCoachEmail" placeholder="Email" type="email">
-      <input class="inp" id="newCoachPassword" placeholder="Temporary password (min 8 chars)" type="password">
-      <select class="inp" id="newCoachBranch">
-        <option value="">Select branch…</option>
-      </select>
-      <button class="btn full" onclick="createCoach()">+ Create Coach Account</button>
-    </div>
-    <div id="coachesList">Loading…</div>
-  </div>
+      <!-- NEWS -->
+      <div id="tabNews" class="card hidden">
+        <div class="section-head">
+          <h3>News &amp; Announcements</h3>
+          <button class="btn xs sec" onclick="loadNewsAdmin()">↻ Refresh</button>
+        </div>
+        <div class="sub-card">
+          <div class="inline-form">
+            <select class="inp" id="newsCategory">
+              <option value="announcement">Announcement</option>
+              <option value="upcoming_event">Upcoming Event</option>
+              <option value="past_event">Past Event</option>
+              <option value="highlight">Highlight</option>
+              <option value="collab">Collaboration</option>
+            </select>
+            <input class="inp" id="newsTitle" placeholder="Title">
+            <textarea class="inp full" id="newsBody" placeholder="Body" rows="2"></textarea>
+            <input class="inp full" id="newsMediaFile" type="file" accept="image/*,video/*">
+            <button class="btn full" onclick="addNews()">+ Post</button>
+          </div>
+        </div>
+        <div id="newsList">Loading…</div>
+      </div>
 
-  <div id="tabNotifications" class="card hidden">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <h3 style="margin:0">Alerts</h3>
-      <button class="btn xs sec" onclick="loadNotifications()">↻ Refresh</button>
-    </div>
-    <div id="notifList">Loading…</div>
+      <!-- BRANCHES -->
+      <div id="tabBranches" class="card hidden">
+        <div class="section-head">
+          <h3>Branches (Owner only)</h3>
+          <button class="btn xs sec" onclick="loadBranchesAdmin()">↻ Refresh</button>
+        </div>
+        <div class="sub-card">
+          <h4 id="brFormTitle">Add / Edit Branch</h4>
+          <input type="hidden" id="brEditId">
+          <div class="inline-form">
+            <input class="inp" id="brSlug" placeholder="Slug (e.g. cbonza)">
+            <input class="inp" id="brCoachName" placeholder="Coach name">
+            <input class="inp" id="brArea" placeholder="Area (e.g. KwaMashu K Section)">
+            <input class="inp" id="brName" placeholder="Full branch name">
+            <input class="inp" id="brWhatsapp" placeholder="WhatsApp digits (e.g. 27679818629)">
+            <input class="inp" id="brSort" type="number" placeholder="Sort order" value="0">
+            <button class="btn" id="brSaveBtn" onclick="saveBranch()">+ Save Branch</button>
+            <button class="btn sec" onclick="resetBranchForm()">Clear</button>
+          </div>
+        </div>
+        <div id="branchesAdminList">Loading…</div>
+      </div>
+
+      <!-- REPORTS -->
+      <div id="tabReports" class="card hidden">
+        <div class="section-head">
+          <h3>Reports</h3>
+          <div style="display:flex;gap:6px">
+            <button class="btn xs sec" onclick="loadReports()">↻ Refresh</button>
+            <button class="btn xs go" onclick="exportReportsCSV()">⬇ Export CSV</button>
+          </div>
+        </div>
+        <div id="reportsBody">Loading…</div>
+      </div>
+
+      <!-- CAMPAIGNS -->
+      <div id="tabCampaigns" class="card hidden">
+        <div class="section-head">
+          <h3>Hero &amp; Campaigns</h3>
+          <button class="btn xs sec" onclick="loadCampaigns()">↻ Refresh</button>
+        </div>
+        <p style="font-size:11px;color:var(--t3);margin-bottom:12px">Highest-priority active campaign within its date range drives the homepage hero slider.</p>
+        <div class="sub-card">
+          <div class="inline-form">
+            <input class="inp full" id="campTitle" placeholder="Title">
+            <input class="inp full" id="campSubtitle" placeholder="Subtitle">
+            <textarea class="inp full" id="campDescription" placeholder="Description" rows="2"></textarea>
+            <input class="inp" id="campButtonText" placeholder="Button text">
+            <input class="inp" id="campButtonUrl" placeholder="Button URL">
+            <select class="inp" id="campType">
+              <option value="announcement">Announcement</option>
+              <option value="event_promo">Event Promo</option>
+              <option value="memory">Memory / Highlight</option>
+              <option value="holiday">Holiday / Special Occasion</option>
+              <option value="coach_birthday">Coach Birthday</option>
+              <option value="branch_anniversary">Branch Anniversary</option>
+              <option value="emergency">Emergency / Alert</option>
+            </select>
+            <input class="inp" id="campPriority" type="number" placeholder="Priority (higher wins)" value="0">
+            <input class="inp" id="campStart" type="date">
+            <input class="inp" id="campEnd" type="date">
+            <button class="btn full" onclick="addCampaign()">+ Create Campaign</button>
+          </div>
+        </div>
+        <div id="campaignsList">Loading…</div>
+      </div>
+
+      <!-- MEDIA LIBRARY -->
+      <div id="tabMedia" class="card hidden">
+        <div class="section-head">
+          <h3>Media Library</h3>
+          <button class="btn xs sec" onclick="loadMediaLibrary()">↻ Refresh</button>
+        </div>
+        <div class="sub-card">
+          <div class="inline-form">
+            <select class="inp" id="mlCategory">
+              <option value="highlight">Highlight / Memory</option>
+              <option value="images">Images</option>
+              <option value="videos">Videos</option>
+              <option value="audio">Audio</option>
+              <option value="news">News</option>
+              <option value="events">Events</option>
+              <option value="coach_media">Coach Media</option>
+              <option value="world_cup">World Cup Media</option>
+              <option value="boutique">Boutique (Wear)</option>
+              <option value="nutrition">Nutrition</option>
+            </select>
+            <select class="inp" id="mlEvent"><option value="">— not attached to an event —</option></select>
+            <input class="inp" id="mlTitle" placeholder="Title / label">
+            <input class="inp full" id="mlFile" type="file" accept="image/*,video/*,audio/*">
+            <button class="btn full" onclick="uploadToLibrary()">⬆ Upload</button>
+          </div>
+        </div>
+        <div class="search-bar"><input id="mlSearch" placeholder="Search media…" oninput="filterMediaLibrary()"></div>
+        <div id="mediaLibraryList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px">Loading…</div>
+      </div>
+
+      <!-- ATHLETES / INSTRUCTORS -->
+      <div id="tabAthletes" class="card hidden">
+        <div class="section-head">
+          <h3>Instructors &amp; Athletes</h3>
+          <button class="btn xs sec" onclick="loadAthletes()">↻ Refresh</button>
+        </div>
+        <div class="sub-card">
+          <div class="inline-form">
+            <input class="inp" id="athName" placeholder="Full name">
+            <select class="inp" id="athCategory">
+              <option value="hilo">Hilo</option>
+              <option value="functional">Functional</option>
+              <option value="box">Box</option>
+              <option value="step">Step</option>
+            </select>
+            <select class="inp" id="athBranch"><option value="">— unaffiliated / guest —</option></select>
+            <select class="inp" id="athEvent"><option value="">— no specific edition —</option></select>
+            <textarea class="inp full" id="athBio" placeholder="Bio (real information only)" rows="2"></textarea>
+            <button class="btn full" onclick="addAthlete()">+ Add Instructor / Athlete</button>
+          </div>
+        </div>
+        <div id="athletesList">Loading…</div>
+      </div>
+
+      <!-- RESULTS -->
+      <div id="tabResults" class="card hidden">
+        <div class="section-head">
+          <h3>Results (Owner only)</h3>
+          <button class="btn xs sec" onclick="loadResults()">↻ Refresh</button>
+        </div>
+        <div class="inline-form">
+          <select class="inp" id="resAthlete"><option value="">Select athlete…</option></select>
+          <select class="inp" id="resEvent"><option value="">Select edition…</option></select>
+          <input class="inp" id="resPlacement" type="number" placeholder="Placement (e.g. 1)">
+          <input class="inp" id="resScore" type="number" step="0.01" placeholder="Score (optional)">
+          <input class="inp full" id="resNotes" placeholder="Notes">
+          <button class="btn full" onclick="addResult()">+ Add Result</button>
+        </div>
+        <div id="resultsList">Loading…</div>
+      </div>
+
+      <!-- RANKINGS -->
+      <div id="tabRankings" class="card hidden">
+        <div class="section-head">
+          <h3>Rankings (Owner only)</h3>
+          <button class="btn xs sec" onclick="loadRankings()">↻ Refresh</button>
+        </div>
+        <div class="inline-form">
+          <select class="inp" id="rnkAthlete"><option value="">Select athlete…</option></select>
+          <select class="inp" id="rnkEvent"><option value="">— general / all-time —</option></select>
+          <input class="inp" id="rnkPosition" type="number" placeholder="Rank position (1 = top)">
+          <input class="inp full" id="rnkNotes" placeholder="Notes">
+          <button class="btn full" onclick="addRanking()">+ Add Ranking</button>
+        </div>
+        <div id="rankingsList">Loading…</div>
+      </div>
+
+      <!-- ENQUIRIES -->
+      <div id="tabEnquiries" class="card hidden">
+        <div class="section-head">
+          <h3>Enquiries</h3>
+          <button class="btn xs sec" onclick="loadEnquiries()">↻ Refresh</button>
+        </div>
+        <div id="enquiriesList">Loading…</div>
+      </div>
+
+      <!-- AVAILABILITY -->
+      <div id="tabAvailability" class="card hidden">
+        <div class="section-head">
+          <h3>Availability</h3>
+          <button class="btn xs sec" onclick="loadAvailability()">↻ Refresh</button>
+        </div>
+        <div class="inline-form">
+          <select class="inp" id="availDay">
+            <option value="0">Sunday</option><option value="1">Monday</option><option value="2">Tuesday</option>
+            <option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option>
+            <option value="6">Saturday</option>
+          </select>
+          <select class="inp" id="availType">
+            <option value="classes">Classes</option>
+            <option value="personal_training">Personal Training</option>
+            <option value="online">Online</option>
+            <option value="general">General</option>
+          </select>
+          <input class="inp" id="availStart" type="time">
+          <input class="inp" id="availEnd" type="time">
+          <button class="btn full" onclick="addAvailability()">+ Add Slot</button>
+        </div>
+        <div id="availabilityList">Loading…</div>
+      </div>
+
+      <!-- ANALYTICS -->
+      <div id="tabAnalytics" class="card hidden">
+        <h3 style="margin-bottom:12px">Analytics (Owner only)</h3>
+        <canvas id="chartIncome" height="140"></canvas>
+        <h4 style="margin:16px 0 8px;font-size:13px">Branch Comparison — Active Members</h4>
+        <canvas id="chartBranches" height="140"></canvas>
+      </div>
+
+      <!-- STAFF & ROLES -->
+      <div id="tabCoaches" class="card hidden">
+        <div class="section-head">
+          <h3>Staff &amp; Roles (Owner only)</h3>
+          <button class="btn xs sec" onclick="loadCoaches()">↻ Refresh</button>
+        </div>
+        <p style="font-size:12px;color:var(--t3);margin-bottom:10px">Owner has global access. Managers, Staff, and Coaches are strictly scoped to their assigned branch. Account creation requires <code>SUPABASE_SERVICE_ROLE_KEY</code> set server-side.</p>
+        <div class="sub-card">
+          <h4>Create Staff Account</h4>
+          <div class="inline-form">
+            <input class="inp" id="newCoachName" placeholder="Full name">
+            <input class="inp" id="newCoachEmail" placeholder="Email" type="email">
+            <input class="inp" id="newCoachPassword" placeholder="Temporary password (min 8 chars)" type="password">
+            <select class="inp" id="newCoachRole">
+              <option value="coach">Coach / Instructor</option>
+              <option value="manager">Branch Manager</option>
+              <option value="staff">Staff</option>
+            </select>
+            <select class="inp full" id="newCoachBranch">
+              <option value="">Select assigned branch…</option>
+            </select>
+            <button class="btn full" onclick="createCoach()">+ Create Staff Account</button>
+          </div>
+        </div>
+        <div id="coachesList">Loading…</div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div id="tabSettings" class="card hidden">
+        <div class="section-head">
+          <h3>Business Settings (Owner only)</h3>
+          <button class="btn xs sec" onclick="loadSettings()">↻ Refresh</button>
+        </div>
+        <div class="sub-card">
+          <h4>Add / Update Setting</h4>
+          <div class="inline-form">
+            <input class="inp" id="setKey" placeholder="Key (e.g. business_name)">
+            <input class="inp" id="setLabel" placeholder="Label">
+            <input class="inp full" id="setValue" placeholder="Value">
+            <select class="inp" id="setPublic">
+              <option value="true">Public (visible on site)</option>
+              <option value="false">Internal (admin only)</option>
+            </select>
+            <button class="btn" onclick="saveSetting()">Save Setting</button>
+          </div>
+        </div>
+        <div id="settingsList">Loading…</div>
+      </div>
+
+      <!-- AUDIT LOG -->
+      <div id="tabAudit" class="card hidden">
+        <div class="section-head">
+          <h3>Audit Log (Owner only)</h3>
+        </div>
+        <div class="notice"><strong>Database dependency required:</strong> No <code>audit_log</code> table exists in the verified migrations (001–011). A tamper-resistant, append-only <code>audit_log</code> table and server/trigger policies are included in <code>docs/proposed-migration-012-dashboard-extensions.sql</code> for your approval. No fabricated or local-only audit entries are shown here.</div>
+      </div>
+
+      <!-- NOTIFICATIONS -->
+      <div id="tabNotifications" class="card hidden">
+        <div class="section-head">
+          <h3>Notifications</h3>
+          <button class="btn xs sec" onclick="loadNotifications()">↻ Refresh</button>
+        </div>
+        <div id="notifList">Loading…</div>
+      </div>
+
+      <!-- MY ACCOUNT -->
+      <div id="tabAccount" class="card hidden">
+        <div class="section-head"><h3>My Account</h3></div>
+        <div id="accountSummary" class="sub-card"></div>
+        <div class="sub-card">
+          <h4>Update Display Name &amp; Quick-Unlock PIN</h4>
+          <div class="inline-form">
+            <input class="inp" id="acctName" placeholder="Full name">
+            <input class="inp" id="acctPin" type="password" maxlength="6" inputmode="numeric" placeholder="New 4–6 digit PIN">
+            <button class="btn full" onclick="updateAccountPin()">Save Name &amp; PIN</button>
+          </div>
+        </div>
+        <div class="sub-card">
+          <h4>Change Password</h4>
+          <div class="inline-form">
+            <input class="inp" id="acctPass" type="password" placeholder="New password (min 8 chars)">
+            <input class="inp" id="acctPass2" type="password" placeholder="Confirm new password">
+            <button class="btn full" onclick="updateAccountPassword()">Update Password</button>
+          </div>
+        </div>
+      </div>
+    </main>
   </div>
 </div>
 

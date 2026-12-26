@@ -169,6 +169,34 @@ const AUTH = (() => {
     return sessionStorage.getItem(SESSION_LOCK_KEY) === '1';
   }
 
+  // Updates the signed-in admin's own display name and PIN using the existing
+  // narrow set_own_pin RPC — never touches role, branch_id, or active.
+  async function updateOwnPin(fullName, newPin) {
+    if (!window.sbClient) return NOT_CONFIGURED;
+    const session = await getSession();
+    if (!session) return { ok: false, error: 'No active session' };
+    if (!fullName || !fullName.trim()) return { ok: false, error: 'Name is required' };
+    if (!/^\d{4,6}$/.test(String(newPin || ''))) return { ok: false, error: 'PIN must be 4 to 6 digits' };
+    const hashed = await hashPin(String(newPin));
+    const { data, error } = await window.sbClient.rpc('set_own_pin', {
+      p_full_name: fullName.trim(),
+      p_pin_hash: hashed
+    });
+    if (error) return { ok: false, error: error.message };
+    if (!data) return { ok: false, error: 'Could not update profile (check set_own_pin RPC).' };
+    return { ok: true };
+  }
+
+  async function updatePassword(newPassword) {
+    if (!window.sbClient) return NOT_CONFIGURED;
+    const session = await getSession();
+    if (!session) return { ok: false, error: 'No active session' };
+    if (!newPassword || newPassword.length < 8) return { ok: false, error: 'Password must be at least 8 characters' };
+    const { error } = await window.sbClient.auth.updateUser({ password: newPassword });
+    if (error) return { ok: false, error: error.message };
+    return { ok: true };
+  }
+
   // Call at the top of admin.html on load. Redirects/shows login if no
   // valid session exists. Returns the session if valid, else null.
   async function guard() {
@@ -177,7 +205,7 @@ const AUTH = (() => {
     return session;
   }
 
-  return { login, logout, getSession, hashPin, verifyPin, setupPin, checkHasAdmin, hasProfile, getProfile, signUpFirstAdmin, lock, isLocked, guard };
+  return { login, logout, getSession, hashPin, verifyPin, setupPin, updateOwnPin, updatePassword, checkHasAdmin, hasProfile, getProfile, signUpFirstAdmin, lock, isLocked, guard };
 })();
 
 window.AUTH = AUTH;

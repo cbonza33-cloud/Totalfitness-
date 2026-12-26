@@ -2,46 +2,188 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Instructors | TFA World Cup</title>
+    <title>Instructors &amp; World Cup | TFA</title>
     <style>
         :root { --bein-purple: #4b0082; --bein-green: #25D366; --bein-font: 'Arial Narrow', sans-serif; }
-        body { background: #050505; color: white; font-family: 'Segoe UI', sans-serif; padding: 20px; padding-bottom: 80px; }
-        .back-btn { display: inline-block; color: white; background: var(--bein-purple); padding: 8px 15px; text-decoration: none; border-radius: 5px; font-weight: 900; margin-bottom: 20px; border: 1px solid var(--bein-green); font-family: var(--bein-font); }
-        .cat-title { font-family: var(--bein-font); font-size: 22px; color: var(--bein-green); margin: 30px 0 10px; text-transform: uppercase; border-left: 5px solid var(--bein-purple); padding-left: 12px; }
-        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-        .card { background: #111; border-radius: 12px; padding: 12px; text-align: center; border: 1px solid #222; }
-        .photo-slot { width: 100%; aspect-ratio: 3/4; border-radius: 8px; background: #1a1a1a; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; color: #444; }
-        .name { font-family: var(--bein-font); font-size: 14px; font-weight: 900; text-transform: uppercase; margin-bottom: 8px; }
-        .btn-wa { background: var(--bein-green); color: black; font-size: 11px; padding: 8px; text-decoration: none; border-radius: 6px; font-weight: 900; display: block; font-family: var(--bein-font); }
+        * { box-sizing: border-box; }
+        body { background: #07060a; color: #fff; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 16px 16px 96px; }
+        .top-actions { display: flex; gap: 8px; flex-wrap: wrap; max-width: 680px; margin: 0 auto 14px; }
+        .back-btn { display: inline-block; color: #fff; background: var(--bein-purple); padding: 8px 14px; text-decoration: none; border-radius: 6px; font-weight: 900; border: 1px solid var(--bein-green); font-family: var(--bein-font); font-size: 13px; text-transform: uppercase; }
+        .page-wrap { max-width: 680px; margin: 0 auto; }
+        h1 { font-family: var(--bein-font); margin: 4px 0 6px; text-transform: uppercase; font-size: 28px; }
+        .sub { color: #b9aecb; font-size: 13px; margin: 0 0 16px; }
+        .ticket-box { background: #140f1d; border: 1.5px solid var(--bein-purple); border-radius: 14px; padding: 14px; margin-bottom: 18px; }
+        .ticket-title { color: var(--bein-green); font-family: var(--bein-font); font-weight: 900; font-size: 16px; margin-bottom: 8px; }
+        .ticket-btn { display: block; background: var(--bein-purple); color: #fff; text-align: center; padding: 10px; border-radius: 8px; text-decoration: none; font-family: var(--bein-font); font-weight: 900; font-size: 13px; text-transform: uppercase; }
+
+        /* Tinder-inspired swipeable Instructor Card Stack */
+        .deck-wrap { position: relative; touch-action: pan-y; user-select: none; }
+        .coach-profile-card { background: #14101c; border: 1.5px solid #352452; border-radius: 20px; overflow: hidden; box-shadow: 0 14px 36px rgba(0,0,0,0.55); transition: transform .25s ease, opacity .25s ease; }
+        .photo-wrap { position: relative; width: 100%; aspect-ratio: 4/5; max-height: 460px; background: #1b1526; overflow: hidden; }
+        .photo-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+        .photo-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 56px; background: linear-gradient(160deg,#2c104c,#0e1e15); font-family: var(--bein-font); font-weight: 900; color: var(--bein-green); }
+        .photo-grad { position: absolute; inset: auto 0 0 0; padding: 60px 18px 16px; background: linear-gradient(transparent, rgba(7,6,10,0.95)); }
+        .card-role { display: inline-block; background: var(--bein-green); color: #052010; font-family: var(--bein-font); font-weight: 900; font-size: 11px; padding: 3px 9px; border-radius: 20px; text-transform: uppercase; margin-bottom: 6px; }
+        .card-name { font-family: var(--bein-font); font-size: 28px; font-weight: 900; text-transform: uppercase; margin: 0; }
+        .card-branch { font-size: 13px; color: #ddd2ef; margin-top: 2px; }
+        .card-body { padding: 16px 18px 18px; }
+        .info-line { font-size: 13px; color: #cfc5e0; margin: 4px 0; line-height: 1.45; }
+        .classes-chip-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+        .cls-item { background: #1d162a; border: 1px solid #30224a; border-radius: 8px; padding: 8px 10px; font-size: 12px; display: flex; justify-content: space-between; gap: 8px; }
+        .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+        .btn-wa { background: var(--bein-green); color: #052010; padding: 11px; text-decoration: none; border-radius: 10px; font-weight: 900; font-family: var(--bein-font); text-align: center; text-transform: uppercase; font-size: 13px; }
+        .btn-sec { background: var(--bein-purple); color: #fff; padding: 11px; text-decoration: none; border-radius: 10px; font-weight: 900; font-family: var(--bein-font); text-align: center; text-transform: uppercase; font-size: 13px; }
+
+        .deck-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; gap: 10px; }
+        .nav-circle { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--bein-purple); background: #171220; color: #fff; font-size: 20px; font-weight: 900; cursor: pointer; }
+        .nav-circle:hover { background: var(--bein-purple); }
+        .dots { display: flex; gap: 6px; align-items: center; }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: #3c2b59; cursor: pointer; }
+        .dot.active { width: 22px; border-radius: 6px; background: var(--bein-green); }
+
+        .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #100c17; display: flex; justify-content: space-around; padding: 13px 0; border-top: 1px solid #2b1f40; z-index: 150; }
+        .nav-link { text-decoration: none; color: #9c92b0; font-size: 12px; font-weight: 900; font-family: var(--bein-font); text-transform: uppercase; }
     </style>
 </head>
 <body>
-    <a href="index.html" class="back-btn">← DASHBOARD</a>
-    <a href="news.html" class="back-btn" style="background:var(--bein-green);color:#000;border-color:var(--bein-purple)">📰 NEWS</a>
-    <h1 style="font-family: var(--bein-font); color: #fff;">OFFICIAL LINE-UP</h1>
-    <div id="archiveBadge"></div>
-    <div style="background:#111;border:1px solid var(--bein-purple);border-radius:12px;padding:15px;margin-bottom:20px">
-        <div style="color:var(--bein-green);font-family:var(--bein-font);font-weight:900;font-size:16px;margin-bottom:8px">WORLD CUP TICKET — R199.99</div>
-        <a href="https://wa.me/27620296345?text=Hi%2C%20I%20would%20like%20to%20buy%20an%20annual%20ticket%20for%20World%20Cup%20of%20Aerobics%20%28R199.99%29." style="display:block;background:var(--bein-purple);color:#fff;text-align:center;padding:10px;border-radius:8px;text-decoration:none;font-family:var(--bein-font);font-weight:900;font-size:13px;text-transform:uppercase">🛒 BUY TICKET VIA WHATSAPP</a>
+    <div class="top-actions">
+        <a href="index.html" class="back-btn">← Dashboard</a>
+        <a href="news.html" class="back-btn" style="background:var(--bein-green);color:#052010;border-color:var(--bein-purple)">📰 News</a>
+        <a href="classes.html" class="back-btn">Timetable</a>
     </div>
-    
-    <div class="cat-title">Hilo Instructors</div><div class="grid" id="hilo"></div>
-    <div class="cat-title">Functional Instructors</div><div class="grid" id="func"></div>
-    <div class="cat-title">Box Instructors</div><div class="grid" id="box"></div>
-    <div class="cat-title">Step Instructors - A</div><div class="grid" id="stepA"></div>
-    <div class="cat-title">Step Instructors - B</div><div class="grid" id="stepB"></div>
 
-    <script>
-        function fill(id, label) {
-            const g = document.getElementById(id);
-            for(let i=1; i<=6; i++) {
-                g.innerHTML += `<div class="card"><div class="photo-slot">TFA</div><div class="name">${label} ${i}</div><a href="https://wa.me/27620296345" class="btn-wa">BOOK SLOT</a></div>`;
-            }
-        }
-        fill('hilo', 'HILO'); fill('func', 'FUNC'); fill('box', 'BOX'); fill('stepA', 'STEP'); fill('stepB', 'STEP');
-    </script>
+    <main class="page-wrap">
+        <h1>Instructors &amp; Line-Up</h1>
+        <p class="sub">Swipe left/right or use the controls to browse verified Total Fitness Academy coaches and athletes.</p>
+        <div id="archiveBadge"></div>
+
+        <div class="ticket-box">
+            <div class="ticket-title">WORLD CUP TICKET — R199.99</div>
+            <a href="https://wa.me/27620296345?text=Hi%2C%20I%20would%20like%20to%20buy%20an%20annual%20ticket%20for%20World%20Cup%20of%20Aerobics%20%28R199.99%29." class="ticket-btn">🛒 Buy Ticket via WhatsApp</a>
+        </div>
+
+        <div class="deck-wrap" id="deckWrap">
+            <div id="cardSlot"></div>
+        </div>
+
+        <div class="deck-nav">
+            <button class="nav-circle" onclick="stepProfile(-1)" aria-label="Previous instructor">‹</button>
+            <div class="dots" id="deckDots"></div>
+            <button class="nav-circle" onclick="stepProfile(1)" aria-label="Next instructor">›</button>
+        </div>
+        <div id="deckCounter" style="text-align:center;font-size:12px;color:#9689ab;margin-top:6px"></div>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-link">HOME</a>
+        <a href="world-cup.html" class="nav-link" style="color:var(--bein-green)">EVENTS</a>
+        <a href="wear.html" class="nav-link">WEAR</a>
+        <a href="nutrition.html" class="nav-link">NUTRITION</a>
+        <a href="music.html" class="nav-link">MUSIC</a>
+    </nav>
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
     <script src="supabase.js"></script>
     <script src="tfa-live.js"></script>
+    <script>
+      // Grounded exclusively in the real existing coaches, local photos, and WhatsApp
+      // numbers from index.html and migration-003. No invented bios or qualifications.
+      var profiles = [
+        { slug: 'cbonza',  name: 'Coach Cbonza',  role: 'Branch Coach', area: 'KwaMashu K Section', branchName: 'KwaMashu K Section Branch',       whatsapp: '27679818629', photo: 'coach_cbonza.jpg',  bio: '', classes: [] },
+        { slug: 'lungisa', name: 'Coach Lungisa', role: 'Branch Coach', area: 'KwaMashu E Section', branchName: 'KwaMashu E Section – Scout Hall', whatsapp: '27620296345', photo: 'coach_lungisa.jpg', bio: '', classes: [] },
+        { slug: 'linda',   name: 'Coach Linda',   role: 'Branch Coach', area: 'Newlands West',      branchName: 'Newlands West – Castle Hill',     whatsapp: '27625600946', photo: 'coach_linda.jpg',   bio: '', classes: [] }
+      ];
+      var curProfile = 0;
+
+      function escI(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+      function renderProfile(){
+        var p = profiles[curProfile];
+        var slot = document.getElementById('cardSlot');
+        var media = p.photo
+          ? '<img src="' + escI(p.photo) + '" alt="' + escI(p.name) + '">'
+          : '<div class="photo-placeholder">' + escI(p.name.slice(0,2).toUpperCase()) + '</div>';
+        var classesHtml = p.classes && p.classes.length
+          ? '<div class="classes-chip-list">' + p.classes.map(function(c){
+              return '<div class="cls-item"><span>' + escI(c.class_type.replace('_',' ')) + ' · ' + escI(c.days) + '</span><span>R' + Number(c.price||0).toFixed(2) + '/mo</span></div>';
+            }).join('') + '</div>'
+          : '<div class="info-line" style="color:#8f82a3;margin-top:8px">View the timetable page or contact the coach on WhatsApp for current class times.</div>';
+
+        slot.innerHTML =
+          '<article class="coach-profile-card">' +
+            '<div class="photo-wrap">' + media +
+              '<div class="photo-grad">' +
+                '<div class="card-role">' + escI(p.role) + '</div>' +
+                '<h2 class="card-name">' + escI(p.name) + '</h2>' +
+                '<div class="card-branch">📍 ' + escI(p.branchName || p.area) + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="card-body">' +
+              (p.bio ? '<p class="info-line">' + escI(p.bio) + '</p>' : '') +
+              classesHtml +
+              '<div class="card-actions">' +
+                '<a href="classes.html" class="btn-sec">View Classes</a>' +
+                (p.whatsapp ? '<a href="https://wa.me/' + escI(p.whatsapp) + '" class="btn-wa">💬 WhatsApp</a>' : '<span class="btn-wa" style="opacity:.4">No Contact</span>') +
+              '</div>' +
+            '</div>' +
+          '</article>';
+
+        document.getElementById('deckDots').innerHTML = profiles.map(function(_, i){
+          return '<div class="dot' + (i === curProfile ? ' active' : '') + '" onclick="goToProfile(' + i + ')"></div>';
+        }).join('');
+        document.getElementById('deckCounter').textContent = (curProfile + 1) + ' of ' + profiles.length;
+      }
+
+      function stepProfile(delta){
+        curProfile = (curProfile + delta + profiles.length) % profiles.length;
+        renderProfile();
+      }
+      function goToProfile(i){ curProfile = i; renderProfile(); }
+
+      // Touch swipe navigation
+      var startX = 0;
+      var deck = document.getElementById('deckWrap');
+      deck.addEventListener('touchstart', function(e){ startX = e.changedTouches[0].screenX; }, { passive: true });
+      deck.addEventListener('touchend', function(e){
+        var dx = e.changedTouches[0].screenX - startX;
+        if (Math.abs(dx) > 48) stepProfile(dx < 0 ? 1 : -1);
+      }, { passive: true });
+
+      async function enrichFromSupabase(){
+        if(!window.sbClient) return;
+        try {
+          var bRes = await window.sbClient.from('branches').select('*').eq('active', true);
+          var cRes = await window.sbClient.from('classes').select('*').eq('active', true);
+          if(!bRes.error && Array.isArray(bRes.data)){
+            bRes.data.forEach(function(b){
+              var target = profiles.find(function(p){ return p.slug === b.slug; });
+              if(target){
+                if(b.coach_name) target.name = b.coach_name;
+                if(b.area) target.area = b.area;
+                if(b.branch_name) target.branchName = b.branch_name;
+                if(b.whatsapp) target.whatsapp = b.whatsapp;
+                if(!cRes.error && Array.isArray(cRes.data)){
+                  target.classes = cRes.data.filter(function(c){ return c.branch_id === b.id; });
+                }
+              }
+            });
+          }
+          var aRes = await window.sbClient.from('athletes').select('full_name,category,bio').eq('active', true);
+          if(!aRes.error && Array.isArray(aRes.data)){
+            aRes.data.forEach(function(a){
+              profiles.push({
+                slug: '', name: a.full_name, role: a.category ? (a.category + ' instructor') : 'Athlete',
+                area: 'TFA Line-Up', branchName: 'Total Fitness Academy', whatsapp: '',
+                photo: '', bio: a.bio || '', classes: []
+              });
+            });
+          }
+          renderProfile();
+        } catch(e){}
+      }
+
+      renderProfile();
+      enrichFromSupabase();
+    </script>
 </body>
 </html>
